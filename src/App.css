@@ -208,7 +208,7 @@ textarea:focus-visible {
 
 .gold-button,
 .buy-button,
-.whatsapp-button {
+.place-order-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1181,5 +1181,270 @@ textarea:focus-visible {
 
   .nav-links a {
     font-size: 9px;
+  }
+}
+/* ARRAYHAN LOGO COLOUR THEME */
+
+:root {
+  --gold: #a52c68;
+  --gold-light: #d78bb2;
+  --background: #fffafc;
+  --card: #ffffff;
+  --muted: #76616c;
+  --border: rgba(165, 44, 104, 0.2);
+  color: #3c2432;
+  background: var(--background);
+}
+
+body {
+  background: var(--background);
+  color: #3c2432;
+}
+
+.navbar {
+  background: rgba(255, 250, 252, 0.97);
+  border-bottom-color: var(--border);
+}
+
+.brand,
+.brand-icon,
+.footer-brand {
+  color: #a52c68;
+}
+
+.brand small,
+.nav-links a {
+  color: #57394a;
+}
+
+.hero {
+  background:
+    radial-gradient(circle at 78% 45%, rgba(140, 190, 130, 0.22), transparent 35%),
+    linear-gradient(120deg, #fff7fb, #f8eaf2);
+  border-bottom-color: var(--border);
+}
+
+.hero h1,
+.section-heading h2,
+.about h2,
+.contact h2,
+.details-content h1,
+.checkout-box h2 {
+  color: #542b43;
+}
+
+.hero h1 span,
+.eyebrow,
+.product-price,
+.details-price,
+.back-button {
+  color: #a52c68;
+}
+
+.hero-description,
+.section-heading > p:last-child,
+.about > p:last-child,
+.contact > p:not(.eyebrow),
+.product-subtitle,
+.delivery-note,
+.payment-note {
+  color: #76616c;
+}
+
+.hero-circle {
+  border-color: rgba(165, 44, 104, 0.35);
+  box-shadow:
+    0 0 0 14px rgba(165, 44, 104, 0.04),
+    0 0 0 28px rgba(110, 165, 100, 0.05);
+}
+
+.hero-circle span,
+.hero-circle p {
+  color: #a52c68;
+}
+
+.gold-button {
+  border-color: #a52c68;
+  background: #a52c68;
+  color: white;
+}
+
+.gold-button:hover {
+  background: #84204f;
+  color: white;
+}
+
+.buy-button {
+  border-color: #a52c68;
+  color: #a52c68;
+}
+
+.category:hover,
+.category.active,
+.size-option.selected {
+  border-color: #a52c68;
+  background: #a52c68;
+  color: white;
+}
+
+.filters input,
+.checkout-box input,
+.checkout-box textarea {
+  background: #fff;
+  color: #3c2432;
+  border-color: rgba(165, 44, 104, 0.25);
+}
+
+.product-card,
+.cart-item,
+.checkout-box,
+.fragrance-box {
+  background: #fff;
+  border-color: rgba(165, 44, 104, 0.17);
+}
+
+.product-title,
+.product-info,
+.cart-item-info h3,
+.fragrance-box h3,
+.size-selector h3 {
+  color: #542b43;
+}
+
+.product-badge,
+.details-category {
+  background: rgba(255, 250, 252, 0.95);
+  color: #a52c68;
+  border-color: rgba(165, 44, 104, 0.3);
+}
+
+.product-image-button,
+.details-image-wrap {
+  background: #f8eaf2;
+}
+
+.fragrance-box,
+.checkout-box {
+  background: #fff7fb;
+}
+
+.note-list span {
+  border-color: rgba(165, 44, 104, 0.25);
+  color: #a52c68;
+}
+
+.about {
+  background: linear-gradient(180deg, #fff7fb, #fffafc);
+}
+
+.contact,
+.about,
+.footer {
+  border-color: var(--border);
+}
+
+.footer {
+  background: #f8eaf2;
+}
+
+.footer > p,
+.footer small {
+  color: #76616c;
+}
+
+.cart-total {
+  border-color: var(--border);
+}
+
+.cart-total strong,
+.details-price span {
+  color: #a52c68;
+}
+
+.pincode-input {
+  border-color: #a52c68 !important;
+  background: #fff7fb !important;
+  color: #3c2432 !important;
+}
+
+.pincode-help {
+  color: #a52c68;
+}
+
+/* Logo sizing */
+.brand {
+  gap: 10px;
+}
+
+.brand img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.brand-name {
+  display: block;
+}
+
+.brand-name small {
+  display: block;
+  margin-top: 4px;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.hero-logo {
+  display: block;
+  width: min(420px, 100%);
+  max-width: 420px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border: none !important;
+  outline: none !important;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+}
+.shop-location {
+  margin-top: 45px;
+}
+
+.shop-location h3 {
+  margin: 12px 0;
+  color: #542b43;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+}
+
+.shop-location p:not(.eyebrow) {
+  margin: 12px auto 22px;
+  color: #76616c;
+  font-size: 13px;
+}
+
+.footer-brand img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+@media (max-width: 650px) {
+  .brand img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .brand-name {
+    font-size: 13px;
+  }
+
+  .hero-logo {
+    width: min(240px, 80%);
+  }
+
+  .category-buttons {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

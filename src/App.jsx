@@ -6,148 +6,106 @@ const whatsappNumber = "9746779580";
 const products = [
   {
     id: 1,
-    name: "Royal Oud",
-    category: "Men",
-    price: 1499,
-    image:
-      "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600",
-    fragrance: ["Oud", "Woody", "Musk"],
-    description:
-      "A rich and elegant fragrance with a warm oud character. Perfect for special occasions.",
+    name: "Joyous Oud Marque EDP",
+    category: "Perfume",
+    audience: "Unisex",
+    size: "100ml",
+    price: 37.20,
+    image: "/joyous-oud.jpg.jpeg",
+    description: "Joyous Oud Marque Eau de Parfum by Marque."
   },
   {
     id: 2,
-    name: "Sultan Al Oud",
-    category: "Men",
-    price: 1799,
-    image:
-      "https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=600",
-    fragrance: ["Oud", "Amber", "Spicy"],
-    description:
-      "A bold oriental fragrance with warm and luxurious notes.",
+    name: "Al Dirgham Limited Edition",
+    category: "Perfume",
+    audience: "Men",
+    size: "100ml",
+    price: 75,
+    image: "/al-dirgham.jpg.jpeg",
+    description: "Al Dirgham Limited Edition Eau de Parfum."
   },
   {
     id: 3,
-    name: "Black Musk",
-    category: "Men",
-    price: 1199,
-    image:
-      "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600",
-    fragrance: ["Musk", "Woody", "Fresh"],
-    description:
-      "A smooth, deep fragrance suitable for everyday wear.",
+    name: "Saheb Eau De Parfum",
+    category: "Perfume",
+    audience: "Unisex",
+    size: "70ml",
+    price: 70,
+    image: "/saheb.jpg.jpeg",
+    description: "ARD AL ZAAFARAN Saheb Eau de Parfum."
   },
   {
     id: 4,
-    name: "Arabian Night",
-    category: "Men",
-    price: 1599,
-    image:
-      "https://images.unsplash.com/photo-1595425970377-c9703bc48b6d?w=600",
-    fragrance: ["Amber", "Spicy", "Woody"],
-    description:
-      "An expressive fragrance inspired by Arabian evenings.",
+    name: "Al Qubqh",
+    category: "Perfume",
+    audience: "Unisex",
+    size: "Size not specified",
+    price: 60,
+    image: "/al-qubqh.jpg.jpeg",
+    description: "ARD AL ZAAFARAN Al Qubqh fragrance."
   },
   {
     id: 5,
-    name: "Rose Oud",
-    category: "Women",
-    price: 1299,
-    image:
-      "https://images.unsplash.com/photo-1541643600914-78b084683601?w=600",
-    fragrance: ["Rose", "Oud", "Floral"],
-    description:
-      "A graceful blend of rose and warm woody notes.",
+    name: "Tad Angel Inferno Absolu",
+    category: "Perfume",
+    audience: "Unisex",
+    size: "100ml",
+    price: 50,
+    image: "/inferno-absolu.jpg.jpeg",
+    description: "Tad Angel Inferno Absolu Eau de Parfum."
   },
   {
     id: 6,
-    name: "Velvet Musk",
-    category: "Women",
-    price: 1099,
-    image:
-      "https://images.unsplash.com/photo-1590736969955-71cc94901144?w=600",
-    fragrance: ["Musk", "Soft Floral", "Powdery"],
-    description:
-      "A soft and elegant fragrance for a beautiful everyday experience.",
+    name: "Ghassan Historic Valley",
+    category: "Perfume",
+    audience: "Unisex",
+    size: "Size not specified",
+    price: 80,
+    image: "/historic-valley.jpg.jpeg",
+    description: "Sapore Ghassan Historic Valley fragrance."
   },
   {
     id: 7,
-    name: "Noor Al Arab",
-    category: "Women",
-    price: 1499,
-    image:
-      "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600",
-    fragrance: ["Floral", "Amber", "Musk"],
-    description:
-      "A charming fragrance with floral and warm oriental notes.",
+    name: "Ghassan The Only One",
+    category: "Perfume",
+    audience: "Unisex",
+    size: "Size not specified",
+    price: 80,
+    image: "/the-only-one.jpg.jpeg",
+    description: "Sapore Ghassan The Only One fragrance."
   },
   {
     id: 8,
-    name: "Queen of Arabia",
-    category: "Women",
-    price: 1899,
-    image:
-      "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600",
-    fragrance: ["Rose", "Amber", "Vanilla"],
-    description:
-      "An elegant fragrance designed for memorable occasions.",
+    name: "Tad Angel Intrigue Aquatic",
+    category: "Perfume",
+    audience: "Unisex",
+    size: "100ml",
+    price: 50,
+    image: "/intrigue-aquatic.jpg.jpeg",
+    description: "Tad Angel Intrigue Aquatic Eau de Parfum."
   },
   {
     id: 9,
-    name: "White Oud",
-    category: "Unisex",
-    price: 1399,
-    image:
-      "https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=600",
-    fragrance: ["Oud", "Fresh", "Woody"],
-    description:
-      "A balanced fragrance with a clean and sophisticated character.",
-  },
-  {
-    id: 10,
-    name: "Amber Royale",
-    category: "Unisex",
-    price: 1699,
-    image:
-      "https://images.unsplash.com/photo-1595425970377-c9703bc48b6d?w=600",
-    fragrance: ["Amber", "Warm Spice", "Woody"],
-    description:
-      "A warm and rich fragrance suitable for all occasions.",
-  },
-  {
-    id: 11,
-    name: "Oud Al Layl",
-    category: "Unisex",
-    price: 1999,
-    image:
-      "https://images.unsplash.com/photo-1541643600914-78b084683601?w=600",
-    fragrance: ["Oud", "Smoky", "Amber"],
-    description:
-      "A deep, mysterious fragrance with an elegant oriental character.",
-  },
-  {
-    id: 12,
-    name: "Golden Musk",
-    category: "Unisex",
-    price: 1299,
-    image:
-      "https://images.unsplash.com/photo-1590736969955-71cc94901144?w=600",
-    fragrance: ["Musk", "Amber", "Soft Woody"],
-    description:
-      "A versatile fragrance with soft musk and warm notes.",
-  },
+    name: "Hajar Eau de Parfum",
+    category: "Perfume",
+    audience: "Unisex",
+    size: "Size not specified",
+    price: 65,
+    image: "/hajar.jpg.jpeg",
+    description: "Sapore Hajar Eau de Parfum."
+  }
 ];
+
+const filters = ["All", "Perfume", "Men", "Women", "Unisex","Oud","Attar"];
 
 function App() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
-
   const [cart, setCart] = useState([]);
   const [showCart, setShowCart] = useState(false);
   const [checkout, setCheckout] = useState(false);
-
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [selectedSize, setSelectedSize] = useState(50);
+  const [orderMessage, setOrderMessage] = useState("");
 
   const [customer, setCustomer] = useState({
     name: "",
@@ -155,18 +113,21 @@ function App() {
     address: "",
     district: "",
     state: "",
-    pincode: "",
+    pincode: ""
   });
 
-  const [orderMessage, setOrderMessage] = useState("");
-
   const filteredProducts = products.filter((product) => {
-    const matchesSearch = product.name
-      .toLowerCase()
-      .includes(search.toLowerCase());
+    const query = search.toLowerCase();
+
+    const matchesSearch =
+      product.name.toLowerCase().includes(query) ||
+      product.category.toLowerCase().includes(query) ||
+      product.audience.toLowerCase().includes(query);
 
     const matchesCategory =
-      category === "All" || product.category === category;
+      category === "All" ||
+      product.category === category ||
+      product.audience === category;
 
     return matchesSearch && matchesCategory;
   });
@@ -181,36 +142,21 @@ function App() {
     0
   );
 
-  function getPrice(product, size) {
-    // Sample prices. Update them with your actual prices.
-    return size === 50
-      ? product.price
-      : Math.round((product.price * 1.7) / 10) * 10;
-  }
-
   function openProduct(product) {
     setSelectedProduct(product);
-    setSelectedSize(50);
     setOrderMessage("");
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function addToCart(product, size = 50) {
-    const price = getPrice(product, size);
-    const cartKey = `${product.id}-${size}`;
-
+  function addToCart(product) {
     setCart((previousCart) => {
       const existingItem = previousCart.find(
-        (item) => item.cartKey === cartKey
+        (item) => item.id === product.id
       );
 
       if (existingItem) {
         return previousCart.map((item) =>
-          item.cartKey === cartKey
+          item.id === product.id
             ? { ...item, quantity: item.quantity + 1 }
             : item
         );
@@ -218,59 +164,35 @@ function App() {
 
       return [
         ...previousCart,
-        {
-          ...product,
-          ml: size,
-          price,
-          quantity: 1,
-          cartKey,
-        },
+        { ...product, quantity: 1 }
       ];
     });
 
-    setOrderMessage("");
+    setOrderMessage("Added to cart successfully!");
   }
 
-  function changeQuantity(cartKey, amount) {
+  function changeQuantity(id, amount) {
     setCart((previousCart) =>
       previousCart
         .map((item) =>
-          item.cartKey === cartKey
-            ? {
-                ...item,
-                quantity: item.quantity + amount,
-              }
+          item.id === id
+            ? { ...item, quantity: item.quantity + amount }
             : item
         )
         .filter((item) => item.quantity > 0)
     );
   }
 
-  function buyNow(product, size) {
-    const price = getPrice(product, size);
-
-    setCart([
-      {
-        ...product,
-        ml: size,
-        price,
-        quantity: 1,
-        cartKey: `${product.id}-${size}`,
-      },
-    ]);
-
+  function buyNow(product) {
+    setCart([{ ...product, quantity: 1 }]);
     setShowCart(true);
     setCheckout(true);
     setSelectedProduct(null);
     setOrderMessage("");
 
     setTimeout(() => {
-      document
-        .getElementById("checkout-form-section")
-        ?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
+      document.getElementById("checkout-form-section")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 200);
   }
 
@@ -281,109 +203,100 @@ function App() {
     setOrderMessage("");
 
     setTimeout(() => {
-      document.getElementById("cart")?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
+      document.getElementById("cart")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 100);
   }
 
   function updateCustomer(event) {
     const { name, value } = event.target;
 
-    setCustomer((previousCustomer) => ({
-      ...previousCustomer,
-      [name]: value,
+    setCustomer((previous) => ({
+      ...previous,
+      [name]: value
     }));
   }
 
-  function placeOrder(event) {
-    event.preventDefault();
-    setOrderMessage("");
+  async function placeOrder(event) {
+  event.preventDefault();
+  setOrderMessage("");
 
-    if (!/^\d{10}$/.test(customer.phone)) {
-      setOrderMessage(
-        "Please enter a valid 10-digit phone number."
-      );
-      return;
+  if (!/^\d{10}$/.test(customer.phone)) {
+    setOrderMessage("Please enter a valid 10-digit phone number.");
+    return;
+  }
+
+  if (!/^\d{6}$/.test(customer.pincode)) {
+    setOrderMessage("Please enter your 6-digit PIN Code.");
+    return;
+  }
+
+  if (!cart.length) {
+    setOrderMessage("Your cart is empty.");
+    return;
+  }
+
+  const orderData = {
+    customer,
+    items: cart.map((item) => ({
+      productId: item.id,
+      name: item.name,
+      price: item.price,
+      quantity: item.quantity,
+      size: item.size,
+      image: item.image
+    })),
+    total: cartTotal
+  };
+
+  try {
+    const response = await fetch("http://localhost:5000/api/orders", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(orderData)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Order failed");
     }
 
-    if (!/^\d{6}$/.test(customer.pincode)) {
-      setOrderMessage(
-        "Please enter your 6-digit PIN Code."
-      );
-      return;
-    }
+    setOrderMessage("Your order has been placed successfully!");
 
-    if (cart.length === 0) {
-      setOrderMessage("Your cart is empty.");
-      return;
-    }
-
-    const itemsText = cart
-      .map(
-        (item) =>
-          `${item.name} - ${item.ml} ml x ${item.quantity} = ₹${item.price * item.quantity}`
-      )
-      .join("\n");
-
-    const message = `
-Hello Arrayhan Perfumes! I would like to place an order.
-
-CUSTOMER DETAILS
-Name: ${customer.name}
-Phone: ${customer.phone}
-Address: ${customer.address}
-District: ${customer.district}
-State: ${customer.state}
-PIN Code: ${customer.pincode}
-
-ORDER DETAILS
-${itemsText}
-
-Total: ₹${cartTotal}
-
-Please confirm my order and delivery details.
-    `.trim();
-
-    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-      message
-    )}`;
-
-    window.open(whatsappUrl, "_blank");
-
+  } catch (error) {
+    console.error("Order Error:", error);
     setOrderMessage(
-      "Your order details are ready in WhatsApp. Please send the message to confirm your order."
+      error.message || "Unable to place order. Please try again."
     );
+  }
+}
+
+  function goHome() {
+    setSelectedProduct(null);
+    setShowCart(false);
+    setCheckout(false);
+    setOrderMessage("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   return (
     <div className="app">
       <header className="navbar">
-        <button
-          className="brand"
-          onClick={() => {
-            setSelectedProduct(null);
-            setShowCart(false);
-            setCheckout(false);
-            window.scrollTo({
-              top: 0,
-              behavior: "smooth",
-            });
-          }}
-        >
-          <span className="brand-icon">✦</span>
-          <span>
-            ARRAYHAN
-            <small>PERFUMES</small>
+        <button className="brand" onClick={goHome}>
+          <img src="/arrayhan-logo.png.jpeg" alt="Arrayhan Perfumes logo" />
+          <span className="brand-name">
+            ARRAYHAN<small>PERFUMES</small>
           </span>
         </button>
 
         <nav className="nav-links">
-          <a href="#home">Home</a>
-          <a href="#collection">Collection</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
+          <a href="#home" onClick={goHome}>Home</a>
+          <a href="#collection" onClick={goHome}>Collection</a>
+          <a href="#about" onClick={goHome}>About</a>
+          <a href="#contact" onClick={goHome}>Contact</a>
         </nav>
 
         <button className="cart-button" onClick={openCart}>
@@ -396,44 +309,34 @@ Please confirm my order and delivery details.
           <>
             <section className="hero" id="home">
               <div className="hero-content">
-                <p className="eyebrow">
-                  THE ART OF ARABIAN FRAGRANCE
-                </p>
-
+                <p className="eyebrow">THE ART OF ARABIAN FRAGRANCE</p>
                 <h1>
-                  A Fragrance
-                  <br />
-                  <span>That Defines You.</span>
+                  Feel the Best.<br />
+                  <span>Smell Unforgettable.</span>
                 </h1>
-
                 <p className="hero-description">
-                  Discover a world of captivating scents crafted
-                  for unforgettable moments.
+                  Discover Arabian perfumes, oud and signature fragrances
+                  selected for your special moments.
                 </p>
-
                 <a className="gold-button" href="#collection">
                   Explore Collection →
                 </a>
               </div>
 
               <div className="hero-decoration">
-                <div className="hero-circle">
-                  <span>✦</span>
-                  <p>YOUR SIGNATURE SCENT</p>
-                </div>
+                <img
+                  className="hero-logo"
+                  src="/arrayhan-logo.png.jpeg"
+                  alt="Arrayhan Perfumes"
+                />
               </div>
             </section>
 
-            <section
-              className="collection section"
-              id="collection"
-            >
+            <section className="collection section" id="collection">
               <div className="section-heading">
                 <p className="eyebrow">FIND YOUR SIGNATURE</p>
                 <h2>Our Collection</h2>
-                <p>
-                  Explore fragrances for every mood and moment.
-                </p>
+                <p>Explore our Arabian fragrance collection.</p>
               </div>
 
               <div className="filters">
@@ -441,41 +344,28 @@ Please confirm my order and delivery details.
                   type="search"
                   placeholder="Search perfumes..."
                   value={search}
-                  onChange={(event) =>
-                    setSearch(event.target.value)
-                  }
-                  aria-label="Search perfumes"
+                  onChange={(event) => setSearch(event.target.value)}
                 />
 
                 <div className="category-buttons">
-                  {["All", "Men", "Women", "Unisex"].map(
-                    (item) => (
-                      <button
-                        key={item}
-                        className={
-                          category === item
-                            ? "category active"
-                            : "category"
-                        }
-                        onClick={() => setCategory(item)}
-                      >
-                        {item}
-                      </button>
-                    )
-                  )}
+                  {filters.map((item) => (
+                    <button
+                      key={item}
+                      className={category === item ? "category active" : "category"}
+                      onClick={() => setCategory(item)}
+                    >
+                      {item}
+                    </button>
+                  ))}
                 </div>
               </div>
 
               <div className="product-grid">
                 {filteredProducts.map((product) => (
-                  <article
-                    className="product-card"
-                    key={product.id}
-                  >
+                  <article className="product-card" key={product.id}>
                     <button
                       className="product-image-button"
                       onClick={() => openProduct(product)}
-                      aria-label={`View ${product.name} details`}
                     >
                       <img
                         src={product.image}
@@ -483,10 +373,7 @@ Please confirm my order and delivery details.
                         className="product-image"
                         loading="lazy"
                       />
-
-                      <span className="product-badge">
-                        {product.category}
-                      </span>
+                      <span className="product-badge">{product.category}</span>
                     </button>
 
                     <div className="product-info">
@@ -498,15 +385,13 @@ Please confirm my order and delivery details.
                       </button>
 
                       <p className="product-subtitle">
-                        Explore fragrance details
+                        {product.audience} · {product.size}
                       </p>
 
                       <div className="product-bottom">
                         <p className="product-price">
-                          ₹{product.price}
-                          <small> / 50 ml</small>
+                          AED {product.price.toFixed(2)}
                         </p>
-
                         <button
                           className="details-button"
                           onClick={() => openProduct(product)}
@@ -521,7 +406,7 @@ Please confirm my order and delivery details.
 
               {filteredProducts.length === 0 && (
                 <p className="empty-message">
-                  No perfumes found. Try another search.
+                  No products found. Try another search or category.
                 </p>
               )}
             </section>
@@ -530,18 +415,15 @@ Please confirm my order and delivery details.
               <p className="eyebrow">OUR PHILOSOPHY</p>
               <h2>Fragrance Is Your Signature.</h2>
               <p>
-                At Arrayhan Perfumes, we celebrate the beauty of
-                fragrance. Find a scent that reflects your style,
-                your personality, and your special moments.
+                At Arrayhan Perfumes, discover Arabian fragrances that
+                reflect your style, personality and special moments.
               </p>
             </section>
 
             <section className="contact section" id="contact">
               <p className="eyebrow">WE ARE HERE TO HELP</p>
               <h2>Have Questions?</h2>
-              <p>
-                Contact us on WhatsApp for product and order enquiries.
-              </p>
+              <p>Contact us on WhatsApp for product and order enquiries.</p>
 
               <a
                 className="gold-button"
@@ -552,35 +434,19 @@ Please confirm my order and delivery details.
                 Chat on WhatsApp
               </a>
 
-              {/* SHOP LOCATION - ADDED */}
-<div
-  className="shop-location"
-  style={{ marginTop: "45px" }}
->
-  <p
-    className="eyebrow"
-    style={{
-      fontWeight: "bold",
-      fontSize: "18px",
-    }}
-  >
-    VISIT OUR STORE
-  </p>
-
-  <h3>Arrayhan Perfumes</h3>
-
-  <p>Marhaba Mall, Ras Al Khor, Dubai, UAE</p>
-
-  <a
-    className="gold-button"
-    href="https://maps.app.goo.gl/g9hNsVL92cuTuX5Y9?g_st=aw"
-    target="_blank"
-    rel="noreferrer"
-  >
-    📍 Find Our Location
-  </a>
-</div>
-{/* END SHOP LOCATION */}
+              <div className="shop-location">
+                <p className="eyebrow">VISIT OUR STORE</p>
+                <h3>Arrayhan Perfumes</h3>
+                <p>Marhaba Mall, Ras Al Khor, Dubai, UAE</p>
+                <a
+                  className="gold-button"
+                  href="https://maps.app.goo.gl/g9hNsVL92cuTuX5Y9?g_st=aw"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  📍 Find Our Location
+                </a>
+              </div>
             </section>
           </>
         )}
@@ -601,7 +467,6 @@ Please confirm my order and delivery details.
                   alt={selectedProduct.name}
                   className="details-image"
                 />
-
                 <span className="details-category">
                   {selectedProduct.category}
                 </span>
@@ -609,85 +474,45 @@ Please confirm my order and delivery details.
 
               <div className="details-content">
                 <p className="eyebrow">ARRAYHAN PERFUMES</p>
-
                 <h1>{selectedProduct.name}</h1>
-
                 <p className="details-description">
                   {selectedProduct.description}
                 </p>
 
                 <div className="fragrance-box">
-                  <h3>Fragrance Notes</h3>
-
-                  <div className="note-list">
-                    {selectedProduct.fragrance.map((note) => (
-                      <span key={note}>{note}</span>
-                    ))}
-                  </div>
-
+                  <h3>Product Information</h3>
+                  <p>Size: {selectedProduct.size}</p>
                   <p className="sample-note">
-                    Sample notes — replace with the actual fragrance
-                    details before selling.
+                    For more fragrance details, please contact us.
                   </p>
                 </div>
 
-                <div className="size-selector">
-                  <h3>Select Size</h3>
-
-                  <div className="size-options">
-                    {[50, 100].map((size) => (
-                      <button
-                        key={size}
-                        className={
-                          selectedSize === size
-                            ? "size-option selected"
-                            : "size-option"
-                        }
-                        onClick={() => setSelectedSize(size)}
-                      >
-                        {size} ml
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
                 <div className="details-price">
-                  ₹{getPrice(selectedProduct, selectedSize)}
-                  <span>{selectedSize} ml</span>
+                  AED {selectedProduct.price.toFixed(2)}
+                  <span>{selectedProduct.size}</span>
                 </div>
 
                 <div className="details-actions">
                   <button
                     className="gold-button"
-                    onClick={() => {
-                      addToCart(selectedProduct, selectedSize);
-                      setOrderMessage(
-                        "Added to cart successfully!"
-                      );
-                    }}
+                    onClick={() => addToCart(selectedProduct)}
                   >
                     Add to Cart
                   </button>
-
                   <button
                     className="buy-button"
-                    onClick={() =>
-                      buyNow(selectedProduct, selectedSize)
-                    }
+                    onClick={() => buyNow(selectedProduct)}
                   >
                     Buy Now →
                   </button>
                 </div>
 
                 {orderMessage && (
-                  <p className="success-message">
-                    {orderMessage}
-                  </p>
+                  <p className="success-message">{orderMessage}</p>
                 )}
 
                 <p className="delivery-note">
-                  Order through WhatsApp. Delivery charges and
-                  availability can be confirmed when ordering.
+                  Delivery availability and charges will be confirmed when ordering.
                 </p>
               </div>
             </div>
@@ -695,10 +520,7 @@ Please confirm my order and delivery details.
         )}
 
         {showCart && (
-          <section
-            className="cart-section section"
-            id="cart"
-          >
+          <section className="cart-section section" id="cart">
             <button
               className="back-button"
               onClick={() => {
@@ -718,7 +540,6 @@ Please confirm my order and delivery details.
             {cart.length === 0 ? (
               <div className="empty-cart">
                 <p>Your cart is empty.</p>
-
                 <button
                   className="gold-button"
                   onClick={() => setShowCart(false)}
@@ -730,38 +551,26 @@ Please confirm my order and delivery details.
               <>
                 <div className="cart-items">
                   {cart.map((item) => (
-                    <div
-                      className="cart-item"
-                      key={item.cartKey}
-                    >
+                    <div className="cart-item" key={item.id}>
                       <img src={item.image} alt={item.name} />
-
                       <div className="cart-item-info">
                         <h3>{item.name}</h3>
-                        <p>{item.ml} ml</p>
-
+                        <p>{item.size}</p>
                         <strong>
-                          ₹{item.price * item.quantity}
+                          AED {(item.price * item.quantity).toFixed(2)}
                         </strong>
                       </div>
-
                       <div className="quantity-controls">
                         <button
-                          onClick={() =>
-                            changeQuantity(item.cartKey, -1)
-                          }
-                          aria-label={`Decrease ${item.name} quantity`}
+                          onClick={() => changeQuantity(item.id, -1)}
+                          aria-label="Decrease quantity"
                         >
                           −
                         </button>
-
                         <span>{item.quantity}</span>
-
                         <button
-                          onClick={() =>
-                            changeQuantity(item.cartKey, 1)
-                          }
-                          aria-label={`Increase ${item.name} quantity`}
+                          onClick={() => changeQuantity(item.id, 1)}
+                          aria-label="Increase quantity"
                         >
                           +
                         </button>
@@ -772,7 +581,7 @@ Please confirm my order and delivery details.
 
                 <div className="cart-total">
                   <span>Total</span>
-                  <strong>₹{cartTotal}</strong>
+                  <strong>AED {cartTotal.toFixed(2)}</strong>
                 </div>
 
                 {!checkout && (
@@ -781,17 +590,6 @@ Please confirm my order and delivery details.
                     onClick={() => {
                       setCheckout(true);
                       setOrderMessage("");
-
-                      setTimeout(() => {
-                        document
-                          .getElementById(
-                            "checkout-form-section"
-                          )
-                          ?.scrollIntoView({
-                            behavior: "smooth",
-                            block: "start",
-                          });
-                      }, 200);
                     }}
                   >
                     Proceed to Checkout →
@@ -804,19 +602,12 @@ Please confirm my order and delivery details.
                     id="checkout-form-section"
                     onSubmit={placeOrder}
                   >
-                    <p className="eyebrow">
-                      DELIVERY INFORMATION
-                    </p>
-
+                    <p className="eyebrow">DELIVERY INFORMATION</p>
                     <h2>Customer Details</h2>
 
-                    <label htmlFor="customer-name">
-                      Full Name
-                    </label>
-
+                    <label htmlFor="customer-name">Full Name</label>
                     <input
                       id="customer-name"
-                      type="text"
                       name="name"
                       placeholder="Enter your full name"
                       value={customer.name}
@@ -824,10 +615,7 @@ Please confirm my order and delivery details.
                       required
                     />
 
-                    <label htmlFor="customer-phone">
-                      Phone Number
-                    </label>
-
+                    <label htmlFor="customer-phone">Phone Number</label>
                     <input
                       id="customer-phone"
                       type="tel"
@@ -838,14 +626,10 @@ Please confirm my order and delivery details.
                       inputMode="numeric"
                       maxLength={10}
                       pattern="[0-9]{10}"
-                      title="Enter a valid 10-digit phone number"
                       required
                     />
 
-                    <label htmlFor="customer-address">
-                      Full Address
-                    </label>
-
+                    <label htmlFor="customer-address">Full Address</label>
                     <textarea
                       id="customer-address"
                       name="address"
@@ -858,13 +642,9 @@ Please confirm my order and delivery details.
 
                     <div className="form-row">
                       <div>
-                        <label htmlFor="customer-district">
-                          District
-                        </label>
-
+                        <label htmlFor="customer-district">District</label>
                         <input
                           id="customer-district"
-                          type="text"
                           name="district"
                           placeholder="Enter district"
                           value={customer.district}
@@ -872,15 +652,10 @@ Please confirm my order and delivery details.
                           required
                         />
                       </div>
-
                       <div>
-                        <label htmlFor="customer-state">
-                          State
-                        </label>
-
+                        <label htmlFor="customer-state">State</label>
                         <input
                           id="customer-state"
-                          type="text"
                           name="state"
                           placeholder="Enter state"
                           value={customer.state}
@@ -893,11 +668,9 @@ Please confirm my order and delivery details.
                     <label htmlFor="customer-pincode">
                       📮 PIN Code (6 digits)
                     </label>
-
                     <input
                       id="customer-pincode"
                       className="pincode-input"
-                      type="text"
                       name="pincode"
                       placeholder="Enter your 6-digit PIN Code"
                       value={customer.pincode}
@@ -906,15 +679,14 @@ Please confirm my order and delivery details.
                           .replace(/\D/g, "")
                           .slice(0, 6);
 
-                        setCustomer((previousCustomer) => ({
-                          ...previousCustomer,
-                          pincode: value,
+                        setCustomer((previous) => ({
+                          ...previous,
+                          pincode: value
                         }));
                       }}
                       inputMode="numeric"
                       maxLength={6}
                       pattern="[0-9]{6}"
-                      title="Enter a valid 6-digit PIN Code"
                       required
                     />
 
@@ -923,15 +695,12 @@ Please confirm my order and delivery details.
                     </p>
 
                     <div className="checkout-total">
-                      Order Total: ₹{cartTotal}
+                      Order Total: AED {cartTotal.toFixed(2)}
                     </div>
 
-                    <button
-                      type="submit"
-                      className="whatsapp-button"
-                    >
-                      Order via WhatsApp →
-                    </button>
+                    <button type="submit" className="place-order-button">
+                      Place Order →
+                      </button>
 
                     {orderMessage && (
                       <p
@@ -947,9 +716,8 @@ Please confirm my order and delivery details.
                     )}
 
                     <p className="payment-note">
-                      Payment and delivery arrangements will be
-                      confirmed through WhatsApp. Online payment
-                      is not integrated yet.
+                      Online payment is not integrated yet. Payment and
+                      delivery arrangements will be confirmed through WhatsApp.
                     </p>
                   </form>
                 )}
@@ -961,12 +729,10 @@ Please confirm my order and delivery details.
 
       <footer className="footer">
         <div className="footer-brand">
-          <span className="brand-icon">✦</span>
+          <img src="/arrayhan-logo.png.jpeg" alt="Arrayhan Perfumes Logo" />
           ARRAYHAN PERFUMES
         </div>
-
-        <p>Discover your signature fragrance.</p>
-
+        <p>Feel the Best.</p>
         <small>
           © {new Date().getFullYear()} Arrayhan Perfumes. All rights reserved.
         </small>
