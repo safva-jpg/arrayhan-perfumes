@@ -86,6 +86,31 @@ app.get("/api/admin/orders", verifyAdmin, async (req, res) => {
     });
   }
 });
+app.put("/api/admin/orders/:id/status", verifyAdmin, async (req, res) => {
+  try {
+    const { status } = req.body;
+
+    const allowedStatuses = ["Pending", "Confirmed", "Shipped", "Delivered"];
+
+    if (!allowedStatuses.includes(status)) {
+      return res.status(400).json({ message: "Invalid order status" });
+    }
+
+    const order = await Order.findByIdAndUpdate(
+      req.params.id,
+      { status },
+      { new: true }
+    );
+
+    if (!order) {
+      return res.status(404).json({ message: "Order not found" });
+    }
+
+    res.json({ success: true, order });
+  } catch (error) {
+    res.status(500).json({ message: "Failed to update order status" });
+  }
+});
 
 const PORT = process.env.PORT || 5000;
 
