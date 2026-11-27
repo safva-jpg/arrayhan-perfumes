@@ -22,7 +22,6 @@ const products = [
     id: 1,
     name: "Joyous Oud Marque EDP",
     category: "Perfume",
-    audience: "Unisex",
     size: "100ml",
     price: 37.20,
     image: "/joyous-oud.jpg.jpeg",
@@ -32,7 +31,6 @@ const products = [
     id: 2,
     name: "Al Dirgham Limited Edition",
     category: "Perfume",
-    audience: "Men",
     size: "100ml",
     price: 75,
     image: "/al-dirgham.jpg.jpeg",
@@ -42,7 +40,6 @@ const products = [
     id: 3,
     name: "Saheb Eau De Parfum",
     category: "Perfume",
-    audience: "Unisex",
     size: "70ml",
     price: 70,
     image: "/saheb.jpg.jpeg",
@@ -52,7 +49,6 @@ const products = [
     id: 4,
     name: "Al Qubqh",
     category: "Perfume",
-    audience: "Unisex",
     size: "Size not specified",
     price: 60,
     image: "/al-qubqh.jpg.jpeg",
@@ -62,7 +58,6 @@ const products = [
     id: 5,
     name: "Tad Angel Inferno Absolu",
     category: "Perfume",
-    audience: "Unisex",
     size: "100ml",
     price: 50,
     image: "/inferno-absolu.jpg.jpeg",
@@ -72,7 +67,6 @@ const products = [
     id: 6,
     name: "Ghassan Historic Valley",
     category: "Perfume",
-    audience: "Unisex",
     size: "Size not specified",
     price: 80,
     image: "/historic-valley.jpg.jpeg",
@@ -82,7 +76,6 @@ const products = [
     id: 7,
     name: "Ghassan The Only One",
     category: "Perfume",
-    audience: "Unisex",
     size: "Size not specified",
     price: 80,
     image: "/the-only-one.jpg.jpeg",
@@ -92,7 +85,6 @@ const products = [
     id: 8,
     name: "Tad Angel Intrigue Aquatic",
     category: "Perfume",
-    audience: "Unisex",
     size: "100ml",
     price: 50,
     image: "/intrigue-aquatic.jpg.jpeg",
@@ -102,7 +94,6 @@ const products = [
     id: 9,
     name: "Hajar Eau de Parfum",
     category: "Perfume",
-    audience: "Unisex",
     size: "Size not specified",
     price: 65,
     image: "/hajar.jpg.jpeg",
@@ -113,11 +104,9 @@ const products = [
 const filters = [
   "All",
   "Perfume",
-  "Men",
-  "Women",
-  "Unisex",
   "Oud",
-  "Attar"
+  "Attar",
+  "Bakhoor"
 ];
 
 function App() {
@@ -662,18 +651,22 @@ function App() {
                           {item.name} × {item.quantity}
                         </span>
 
-                        <strong>
-                          AED {(item.price * item.quantity).toFixed(2)}
-                        </strong>
+                       <strong>
+  AED {(item.price * item.quantity).toFixed(2)}
+  <br />
+  ₹ {getIndiaPrice(item.price * item.quantity).toLocaleString("en-IN")}
+</strong>
                       </div>
                     ))}
                   </div>
 
                   <div className="confirmation-total">
                     <span>Total Amount</span>
-                    <strong>
-                      AED {Number(placedOrder.total).toFixed(2)}
-                    </strong>
+                   <strong>
+  AED {(item.price * item.quantity).toFixed(2)}
+  <br />
+  ₹ {getIndiaPrice(item.price * item.quantity).toLocaleString("en-IN")}
+</strong>
                   </div>
                 </div>
 
