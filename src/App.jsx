@@ -373,7 +373,7 @@ function App() {
                 </h1>
 
                 <p className="hero-description">
-                  Discover Arabian perfumes, oud and signature fragrances
+                  Discover Exceptional Fragrances. Explore Our Finest Scents,
                   selected for your special moments.
                 </p>
 
@@ -395,7 +395,7 @@ function App() {
               <div className="section-heading">
                 <p className="eyebrow">FIND YOUR SIGNATURE</p>
                 <h2>Our Collection</h2>
-                <p>Explore our Arabian fragrance collection.</p>
+                <p>Explore our Exclusive fragrance collection.</p>
               </div>
 
               <div className="filters">
@@ -484,8 +484,7 @@ function App() {
               <p className="eyebrow">OUR PHILOSOPHY</p>
               <h2>Fragrance Is Your Signature.</h2>
               <p>
-                At Arrayhan Perfumes, discover Arabian fragrances that
-                reflect your style, personality and special moments.
+                At Arrayhan Perfumes, discover exceptional fragrances that reflect your style, express your personality, and make every moment unforgettable.
               </p>
             </section>
 
@@ -519,6 +518,27 @@ function App() {
                   📍 Find Our Location
                 </a>
               </div>
+              <div className="social-links">
+  <a
+    href="https://www.instagram.com/arrayhan_perfumes/"
+    target="_blank"
+    rel="noreferrer"
+    aria-label="Instagram"
+  >
+    <span className="social-icon">◎</span>
+    Instagram
+  </a>
+
+  <a
+    href="https://www.facebook.com/share/1a3BVK2EaD/"
+    target="_blank"
+    rel="noreferrer"
+    aria-label="Facebook"
+  >
+    <span className="social-icon">f</span>
+    Facebook
+  </a>
+</div>
             </section>
           </>
         )}
