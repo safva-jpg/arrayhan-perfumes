@@ -662,11 +662,14 @@ function App() {
 
                   <div className="confirmation-total">
                     <span>Total Amount</span>
-                   <strong>
-  AED {(item.price * item.quantity).toFixed(2)}
-  <br />
-  ₹ {getIndiaPrice(item.price * item.quantity).toLocaleString("en-IN")}
-</strong>
+                   <div className="confirmation-total">
+  <span>Total Amount</span>
+  <strong>
+    AED {Number(placedOrder.total).toFixed(2)}
+    <br />
+    ₹ {getIndiaPrice(Number(placedOrder.total)).toLocaleString("en-IN")}
+  </strong>
+</div>
                   </div>
                 </div>
 
