@@ -4,6 +4,11 @@ import "./Admin.css";
 
 const API_URL = "https://arrayhan-perfumes.onrender.com";
 
+const AED_TO_INR = 25.18;
+
+const getIndiaPrice = (aedPrice) =>
+  Math.round((aedPrice * AED_TO_INR) / 10) * 10;
+
 function Admin() {
   const [password, setPassword] = useState("");
   const [token, setToken] = useState("");
@@ -196,7 +201,11 @@ function Admin() {
                     <div>
                       <strong>{item.name}</strong>
                       <p>Quantity: {item.quantity}</p>
-                      <p>Price: AED {Number(item.price).toFixed(2)}</p>
+                      <p>
+  Price: AED {Number(item.price).toFixed(2)}
+  <br />
+  ₹ {getIndiaPrice(Number(item.price)).toLocaleString("en-IN")}
+</p>
                     </div>
                   </div>
                 ))}
@@ -204,6 +213,8 @@ function Admin() {
 
               <div className="admin-order-total">
                 Total: AED {Number(order.total).toFixed(2)}
+<br />
+₹ {getIndiaPrice(Number(order.total)).toLocaleString("en-IN")}
               </div>
             </div>
           ))}
