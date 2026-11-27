@@ -1,0 +1,171 @@
+.admin-page {
+  min-height: 100vh;
+  padding: 40px 6%;
+  background: #090a0e;
+  color: #f5f0e6;
+  font-family: Arial, sans-serif;
+}
+
+.admin-login {
+  width: 100%;
+  max-width: 420px;
+  margin: 100px auto;
+  padding: 35px;
+  background: #151515;
+  border: 1px solid #b89555;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.admin-login h1,
+.admin-header h1 {
+  color: #d6b36a;
+}
+
+.admin-eyebrow {
+  color: #d6b36a;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.admin-login input {
+  padding: 14px;
+  border: 1px solid #777;
+  border-radius: 6px;
+  background: #222;
+  color: white;
+}
+
+.admin-login button,
+.admin-logout {
+  padding: 13px 22px;
+  background: #c5a15d;
+  color: #111;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.admin-summary {
+  padding: 20px;
+  margin-bottom: 25px;
+  background: #171717;
+  border-left: 4px solid #c5a15d;
+}
+
+.admin-orders {
+  display: grid;
+  gap: 25px;
+}
+
+.admin-order-card {
+  padding: 25px;
+  background: #171717;
+  border: 1px solid #444;
+  border-radius: 10px;
+}
+
+.admin-order-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.admin-order-heading h2 {
+  color: #d6b36a;
+  overflow-wrap: anywhere;
+}
+
+.admin-order-heading span {
+  padding: 7px 14px;
+  border-radius: 20px;
+  background: #3d3524;
+  color: #e5c47e;
+}
+
+.admin-customer,
+.admin-products {
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid #444;
+}
+
+.admin-customer h3,
+.admin-products h3 {
+  color: #d6b36a;
+}
+
+.admin-customer p {
+  overflow-wrap: anywhere;
+}
+
+.admin-product {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 0;
+  border-bottom: 1px solid #333;
+}
+
+.admin-product img {
+  width: 75px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+.admin-product p {
+  margin: 7px 0;
+  color: #ccc;
+}
+
+.admin-order-total {
+  margin-top: 20px;
+  text-align: right;
+  color: #d6b36a;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.admin-error {
+  color: #ff7777;
+}
+
+.admin-empty {
+  padding: 40px;
+  text-align: center;
+  background: #171717;
+  border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+  .admin-page {
+    padding: 25px 15px;
+  }
+
+  .admin-header {
+    align-items: flex-start;
+  }
+
+  .admin-order-card {
+    padding: 16px;
+  }
+
+  .admin-product img {
+    width: 60px;
+    height: 60px;
+  }
+}
