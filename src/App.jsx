@@ -12,7 +12,11 @@ const initialCustomer = {
   state: "",
   pincode: ""
 };
+const AED_TO_INR = 25.18;
 
+const getIndiaPrice = (aedPrice) => {
+  return Math.round((aedPrice * AED_TO_INR) / 10) * 10;
+};
 const products = [
   {
     id: 1,
@@ -360,12 +364,12 @@ function App() {
             <section className="hero" id="home">
               <div className="hero-content">
                 <p className="eyebrow">
-                  THE ART OF ARABIAN FRAGRANCE
+                  THE ART OF FINE FRAGRANCE
                 </p>
 
                 <h1>
-                  Feel the Best.<br />
-                  <span>Smell Unforgettable.</span>
+                  Feel the Luxury.<br />
+                  <span>Leave a Lasting Impression.</span>
                 </h1>
 
                 <p className="hero-description">
@@ -449,10 +453,13 @@ function App() {
                         {product.audience} · {product.size}
                       </p>
 
-                      <div className="product-bottom">
-                        <p className="product-price">
-                          AED {product.price.toFixed(2)}
-                        </p>
+                     <div className="product-bottom">
+  <p className="product-price">
+    AED {product.price.toFixed(2)}
+  </p>
+  <p className="product-price">
+    ₹ {getIndiaPrice(product.price).toLocaleString("en-IN")}
+  </p>
 
                         <button
                           className="details-button"
@@ -554,9 +561,12 @@ function App() {
                 </div>
 
                 <div className="details-price">
-                  AED {selectedProduct.price.toFixed(2)}
-                  <span>{selectedProduct.size}</span>
-                </div>
+  <div>
+    <p>AED {selectedProduct.price.toFixed(2)}</p>
+    <p>₹ {getIndiaPrice(selectedProduct.price).toLocaleString("en-IN")}</p>
+  </div>
+  <span>{selectedProduct.size}</span>
+</div>
 
                 <div className="details-actions">
                   <button

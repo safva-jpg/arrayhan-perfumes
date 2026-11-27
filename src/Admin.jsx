@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./Admin.css";
 
+
 const API_URL = "https://arrayhan-perfumes.onrender.com";
 
 function Admin() {
@@ -59,6 +60,32 @@ function Admin() {
       setError(err.message);
     }
   }
+  async function updateStatus(orderId, status) {
+  try {
+    const response = await fetch(
+      `${API_URL}/api/admin/orders/${orderId}/status`,
+      {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ status }),
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Status update failed");
+    }
+
+    await fetchOrders(token);
+    alert("Order status updated successfully!");
+  } catch (error) {
+    alert(error.message);
+  }
+}
 
   function logout() {
     setToken("");
@@ -124,7 +151,17 @@ function Admin() {
             <div className="admin-order-card" key={order._id}>
               <div className="admin-order-heading">
                 <h2>Order #{order._id}</h2>
-                <span>{order.status || "Pending"}</span>
+                <select
+                value={order.status || "Pending"}
+                onChange={(event) =>
+                    updateStatus(order._id, event.target.value)
+                    }
+                    >
+                        <option value="Pending">Pending</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="Shipped">Shipped</option>
+                        <option value="Delivered">Delivered</option>
+                        </select>
               </div>
 
               <p>
