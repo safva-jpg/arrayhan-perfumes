@@ -126,14 +126,12 @@ function App() {
     const query = search.toLowerCase();
 
     const matchesSearch =
-      product.name.toLowerCase().includes(query) ||
-      product.category.toLowerCase().includes(query) ||
-      product.audience.toLowerCase().includes(query);
+  product.name.toLowerCase().includes(query) ||
+  product.category.toLowerCase().includes(query);
 
-    const matchesCategory =
-      category === "All" ||
-      product.category === category ||
-      product.audience === category;
+const matchesCategory =
+  category === "All" ||
+  product.category === category;
 
     return matchesSearch && matchesCategory;
   });
@@ -439,7 +437,7 @@ function App() {
                       </button>
 
                       <p className="product-subtitle">
-                        {product.audience} · {product.size}
+                        {product.size}
                       </p>
 
                      <div className="product-bottom">
