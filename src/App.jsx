@@ -119,9 +119,36 @@ function App() {
   const [orderMessage, setOrderMessage] = useState("");
   const [placedOrder, setPlacedOrder] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [trackingOrder, setTrackingOrder] = useState(null);
+const [trackingMessage, setTrackingMessage] = useState("");
 
   const [customer, setCustomer] = useState(initialCustomer);
 
+const trackOrder = async (orderId) => {
+  setTrackingMessage("");
+  setTrackingOrder(null);
+
+  if (!orderId.trim()) {
+    setTrackingMessage("Please enter your Order ID.");
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      `https://arrayhan-perfumes.onrender.com/api/orders/${orderId.trim()}`
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Order not found");
+    }
+
+    setTrackingOrder(data.order);
+  } catch (error) {
+    setTrackingMessage(error.message || "Order not found. Please check your Order ID.");
+  }
+};
   const filteredProducts = products.filter((product) => {
     const query = search.toLowerCase();
 
@@ -333,12 +360,13 @@ const matchesCategory =
           </span>
         </button>
 
-        <nav className="nav-links">
-          <a href="#home" onClick={goHome}>Home</a>
-          <a href="#collection" onClick={goHome}>Collection</a>
-          <a href="#about" onClick={goHome}>About</a>
-          <a href="#contact" onClick={goHome}>Contact</a>
-        </nav>
+       <nav className="nav-links">
+  <a href="#home" onClick={goHome}>Home</a>
+  <a href="#collection" onClick={goHome}>Collection</a>
+  <a href="#track-order">Track Order</a>
+  <a href="#about" onClick={goHome}>About</a>
+  <a href="#contact" onClick={goHome}>Contact</a>
+</nav>
 
         <button className="cart-button" onClick={openCart}>
           🛍️ Cart <span>{cartCount}</span>
@@ -377,6 +405,60 @@ const matchesCategory =
                 />
               </div>
             </section>
+
+            <section className="track-order section" id="track-order">
+  <div className="section-heading">
+    <p className="eyebrow">ORDER UPDATES</p>
+    <h2>Track Your Order</h2>
+    <p>Enter your Order ID to check your order status.</p>
+  </div>
+
+  <div className="track-form">
+    <input
+      type="text"
+      id="trackingOrderId"
+      placeholder="Enter your Order ID"
+    />
+
+    <button
+      onClick={() => trackOrder(document.getElementById("trackingOrderId").value)}
+    >
+      Track Order
+    </button>
+  </div>
+
+  {trackingOrder && (
+  <div className="tracking-result">
+    <h3>Order #{trackingOrder.orderId}</h3>
+
+    <p>
+      Current Status: <strong>{trackingOrder.status}</strong>
+    </p>
+
+    <div className="tracking-timeline">
+      {["Pending", "Confirmed", "Shipping", "Delivered"].map((step, index) => {
+        const statusIndex = ["pending", "confirmed", "shipping", "delivered"].indexOf(
+          String(trackingOrder.status || "").toLowerCase()
+        );
+
+        return (
+          <div
+            key={step}
+            className={`tracking-step ${index <= statusIndex ? "active" : ""}`}
+          >
+            <span className="tracking-dot">{index + 1}</span>
+            <p>{step}</p>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+)}
+
+{trackingMessage && (
+  <p className="tracking-error">{trackingMessage}</p>
+)}
+</section>
 
             <section className="collection section" id="collection">
               <div className="section-heading">

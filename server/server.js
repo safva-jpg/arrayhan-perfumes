@@ -35,6 +35,33 @@ app.post("/api/orders", async (req, res) => {
   }
 });
 
+app.get("/api/orders/:orderId", async (req, res) => {
+  try {
+    const order = await Order.findById(req.params.orderId);
+
+    if (!order) {
+      return res.status(404).json({
+        success: false,
+        message: "Order not found",
+      });
+    }
+
+    res.json({
+      success: true,
+      order: {
+        orderId: order._id,
+        status: order.status,
+        createdAt: order.createdAt,
+      },
+    });
+  } catch (error) {
+    res.status(400).json({
+      success: false,
+      message: "Invalid Order ID",
+    });
+  }
+});
+
 app.post("/api/admin/login", (req, res) => {
   const { password } = req.body;
 
