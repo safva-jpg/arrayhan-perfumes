@@ -1586,3 +1586,51 @@ body {
   opacity: 0.6;
   cursor: not-allowed;
 }
+/* Track Order Form */
+.track-form {
+  display: flex;
+  gap: 12px;
+  max-width: 500px;
+  margin: 25px auto;
+  padding: 20px;
+}
+
+.track-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  background: #111;
+  color: #fff;
+  border: 1px solid #c9a45c;
+  border-radius: 6px;
+  outline: none;
+}
+
+.track-form input:focus {
+  border-color: #e5c477;
+}
+
+.track-form button {
+  padding: 14px 22px;
+  background: #c9a45c;
+  color: #000;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.track-form button:hover {
+  background: #e5c477;
+}
+
+@media (max-width: 480px) {
+  .track-form {
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .track-form button {
+    width: 100%;
+  }
+}
