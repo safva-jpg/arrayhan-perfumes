@@ -1,8 +1,8 @@
 .admin-page {
   min-height: 100vh;
   padding: 40px 6%;
-  background: #090a0e;
-  color: #f5f0e6;
+  background: #f7f3ec;
+  color: #382c2b;
   font-family: Arial, sans-serif;
 }
 
@@ -11,42 +11,49 @@
   max-width: 420px;
   margin: 100px auto;
   padding: 35px;
-  background: #151515;
-  border: 1px solid #b89555;
+  background: #fffaf4;
+  border: 1px solid #d8c7b5;
   border-radius: 12px;
   display: flex;
   flex-direction: column;
   gap: 18px;
+  box-shadow: 0 8px 30px rgba(65, 39, 35, 0.08);
 }
 
 .admin-login h1,
 .admin-header h1 {
-  color: #d6b36a;
+  color: #78344c;
 }
 
 .admin-eyebrow {
-  color: #d6b36a;
+  color: #986b60;
   letter-spacing: 3px;
   font-size: 12px;
 }
 
 .admin-login input {
   padding: 14px;
-  border: 1px solid #777;
+  border: 1px solid #d6c4b2;
   border-radius: 6px;
-  background: #222;
-  color: white;
+  background: #f7f1e9;
+  color: #382c2b;
 }
 
 .admin-login button,
 .admin-logout {
   padding: 13px 22px;
-  background: #c5a15d;
-  color: #111;
+  background: #78344c;
+  color: #fffaf4;
   border: none;
   border-radius: 6px;
   font-weight: bold;
   cursor: pointer;
+  transition: 0.3s;
+}
+
+.admin-login button:hover,
+.admin-logout:hover {
+  background: #94556b;
 }
 
 .admin-header {
@@ -60,8 +67,9 @@
 .admin-summary {
   padding: 20px;
   margin-bottom: 25px;
-  background: #171717;
-  border-left: 4px solid #c5a15d;
+  background: #eee4d8;
+  border-left: 4px solid #78344c;
+  border-radius: 8px;
 }
 
 .admin-orders {
@@ -71,9 +79,10 @@
 
 .admin-order-card {
   padding: 25px;
-  background: #171717;
-  border: 1px solid #444;
+  background: #fffaf4;
+  border: 1px solid #e2d4c5;
   border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(65, 39, 35, 0.05);
 }
 
 .admin-order-heading {
@@ -85,27 +94,27 @@
 }
 
 .admin-order-heading h2 {
-  color: #d6b36a;
+  color: #78344c;
   overflow-wrap: anywhere;
 }
 
 .admin-order-heading span {
   padding: 7px 14px;
   border-radius: 20px;
-  background: #3d3524;
-  color: #e5c47e;
+  background: #eee0d0;
+  color: #78344c;
 }
 
 .admin-customer,
 .admin-products {
   margin-top: 25px;
   padding-top: 15px;
-  border-top: 1px solid #444;
+  border-top: 1px solid #e2d4c5;
 }
 
 .admin-customer h3,
 .admin-products h3 {
-  color: #d6b36a;
+  color: #78344c;
 }
 
 .admin-customer p {
@@ -117,7 +126,7 @@
   align-items: center;
   gap: 18px;
   padding: 15px 0;
-  border-bottom: 1px solid #333;
+  border-bottom: 1px solid #e9dfd4;
 }
 
 .admin-product img {
@@ -129,26 +138,51 @@
 
 .admin-product p {
   margin: 7px 0;
-  color: #ccc;
+  color: #66534b;
 }
 
 .admin-order-total {
   margin-top: 20px;
   text-align: right;
-  color: #d6b36a;
+  color: #78344c;
   font-size: 20px;
   font-weight: bold;
 }
 
 .admin-error {
-  color: #ff7777;
+  color: #b63838;
 }
 
 .admin-empty {
   padding: 40px;
   text-align: center;
-  background: #171717;
+  background: #fffaf4;
+  border: 1px solid #e2d4c5;
   border-radius: 10px;
+}
+
+/* Search box */
+
+.admin-search {
+  width: 100%;
+  max-width: 450px;
+  padding: 14px 16px;
+  margin: 20px 0;
+  background: #fffaf4;
+  border: 1px solid #cdb9a5;
+  border-radius: 8px;
+  color: #382c2b;
+  font-size: 14px;
+  outline: none;
+}
+
+.admin-search:focus {
+  border-color: #78344c;
+  box-shadow: 0 0 6px rgba(120, 52, 76, 0.12);
+}
+
+.admin-search::placeholder {
+  color: #927d6c;
 }
 
 @media (max-width: 600px) {
@@ -167,5 +201,51 @@
   .admin-product img {
     width: 60px;
     height: 60px;
+  }
+}
+.admin-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  padding: 0;
+  margin: 25px 0;
+  background: transparent;
+  border: none;
+}
+
+.summary-card {
+  padding: 22px;
+  background: #fffaf4;
+  border: 1px solid #e2d4c5;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(65, 39, 35, 0.05);
+}
+
+.summary-card h3 {
+  font-size: 14px;
+  color: #927d6c;
+  margin-bottom: 12px;
+}
+
+.summary-card p {
+  font-size: 26px;
+  font-weight: bold;
+  color: #78344c;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .admin-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 450px) {
+  .summary-card {
+    padding: 15px;
+  }
+
+  .summary-card p {
+    font-size: 20px;
   }
 }

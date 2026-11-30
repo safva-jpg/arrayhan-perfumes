@@ -14,8 +14,17 @@ function Admin() {
   const [token, setToken] = useState("");
   const [orders, setOrders] = useState([]);
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [search, setSearch] = useState("");
+  const filteredOrders = orders.filter((order) => {
+  const searchText = search.toLowerCase();
 
+  return (
+    order._id.toLowerCase().includes(searchText) ||
+    order.customer?.name?.toLowerCase().includes(searchText)
+  );
+});
+  const [loading, setLoading] = useState(false);
+const [refreshing, setRefreshing] = useState(false);
   async function handleLogin(event) {
     event.preventDefault();
     setError("");
@@ -65,6 +74,13 @@ function Admin() {
       setError(err.message);
     }
   }
+
+  async function refreshOrders() {
+  setRefreshing(true);
+  await fetchOrders(token);
+  setRefreshing(false);
+}
+
   async function updateStatus(orderId, status) {
   try {
     const response = await fetch(
@@ -140,8 +156,58 @@ function Admin() {
       </div>
 
       <div className="admin-summary">
-        <h2>Total Orders: {orders.length}</h2>
-      </div>
+  <div className="summary-card">
+    <h3>Total Orders</h3>
+    <p>{orders.length}</p>
+  </div>
+
+  <div className="summary-card">
+  <h3>Total Sales</h3>
+  <p>
+    AED{" "}
+    {orders
+      .reduce((total, order) => total + Number(order.total || 0), 0)
+      .toFixed(2)}
+  </p>
+  <p>
+  ₹{" "}
+  {(
+    Math.round(
+      (orders.reduce(
+        (total, order) => total + Number(order.total || 0),
+        0
+      ) * 25.18) / 10
+    ) * 10
+  ).toLocaleString("en-IN")}
+</p>
+</div>
+
+  <div className="summary-card">
+    <h3>Pending Orders</h3>
+    <p>{orders.filter((order) => (order.status || "Pending") === "Pending").length}</p>
+  </div>
+
+  <div className="summary-card">
+    <h3>Delivered Orders</h3>
+    <p>{orders.filter((order) => order.status === "Delivered").length}</p>
+  </div>
+</div>
+
+<button
+  className="admin-refresh"
+  onClick={refreshOrders}
+  disabled={refreshing}
+>
+  {refreshing ? "Refreshing..." : "🔄 Refresh Orders"}
+</button>
+<input
+  type="text"
+  placeholder="Search by Order ID or customer name..."
+  className="admin-search"
+  value={search}
+  onChange={(e) => setSearch(e.target.value)}
+/>
+
 
       {error && <p className="admin-error">{error}</p>}
 
@@ -152,7 +218,7 @@ function Admin() {
         </div>
       ) : (
         <div className="admin-orders">
-          {orders.map((order) => (
+          {filteredOrders.map((order) => (
             <div className="admin-order-card" key={order._id}>
               <div className="admin-order-heading">
                 <h2>Order #{order._id}</h2>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import "./App.css";
 import Admin from "./Admin";
 
@@ -120,8 +120,22 @@ function App() {
   const [placedOrder, setPlacedOrder] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [trackingOrder, setTrackingOrder] = useState(null);
-const [trackingMessage, setTrackingMessage] = useState("");
+  const [trackingMessage, setTrackingMessage] = useState("");
 
+  const [scrollToTrack, setScrollToTrack] = useState(false);
+
+useEffect(() => {
+  if (scrollToTrack && !selectedProduct && !showCart) {
+    requestAnimationFrame(() => {
+      trackSectionRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+      setScrollToTrack(false);
+    });
+  }
+}, [scrollToTrack, selectedProduct, showCart]);
+const trackSectionRef = useRef(null);
   const [customer, setCustomer] = useState(initialCustomer);
 
 const trackOrder = async (orderId) => {
@@ -332,7 +346,6 @@ const matchesCategory =
     setShowCart(false);
     setCheckout(false);
     setOrderMessage("");
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function finishShopping() {
@@ -363,7 +376,28 @@ const matchesCategory =
        <nav className="nav-links">
   <a href="#home" onClick={goHome}>Home</a>
   <a href="#collection" onClick={goHome}>Collection</a>
-  <a href="#track-order">Track Order</a>
+  <a
+  href="#track-order"
+  onClick={(e) => {
+    e.preventDefault();
+    setPlacedOrder(null);
+    setSelectedProduct(null);
+    setShowCart(false);
+    setCheckout(false);
+    setOrderMessage("");
+    console.log("TRACK ORDER CLICKED");
+    setScrollToTrack(false);
+
+setTimeout(() => {
+  document.getElementById("track-order")?.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}, 500);
+  }}
+>
+  Track Order
+</a>
   <a href="#about" onClick={goHome}>About</a>
   <a href="#contact" onClick={goHome}>Contact</a>
 </nav>
@@ -406,59 +440,6 @@ const matchesCategory =
               </div>
             </section>
 
-            <section className="track-order section" id="track-order">
-  <div className="section-heading">
-    <p className="eyebrow">ORDER UPDATES</p>
-    <h2>Track Your Order</h2>
-    <p>Enter your Order ID to check your order status.</p>
-  </div>
-
-  <div className="track-form">
-    <input
-      type="text"
-      id="trackingOrderId"
-      placeholder="Enter your Order ID"
-    />
-
-    <button
-      onClick={() => trackOrder(document.getElementById("trackingOrderId").value)}
-    >
-      Track Order
-    </button>
-  </div>
-
-  {trackingOrder && (
-  <div className="tracking-result">
-    <h3>Order #{trackingOrder.orderId}</h3>
-
-    <p>
-      Current Status: <strong>{trackingOrder.status}</strong>
-    </p>
-
-    <div className="tracking-timeline">
-      {["Pending", "Confirmed", "Shipping", "Delivered"].map((step, index) => {
-        const statusIndex = ["pending", "confirmed", "shipping", "delivered"].indexOf(
-          String(trackingOrder.status || "").toLowerCase()
-        );
-
-        return (
-          <div
-            key={step}
-            className={`tracking-step ${index <= statusIndex ? "active" : ""}`}
-          >
-            <span className="tracking-dot">{index + 1}</span>
-            <p>{step}</p>
-          </div>
-        );
-      })}
-    </div>
-  </div>
-)}
-
-{trackingMessage && (
-  <p className="tracking-error">{trackingMessage}</p>
-)}
-</section>
 
             <section className="collection section" id="collection">
               <div className="section-heading">
@@ -548,6 +529,68 @@ const matchesCategory =
                 </p>
               )}
             </section>
+
+            <section className="track-order section" id="track-order" ref={trackSectionRef}>
+  <div className="section-heading">
+    <p className="eyebrow">ORDER UPDATES</p>
+    <h2>Track Your Order</h2>
+    <p>Enter your Order ID to check your order status.</p>
+  </div>
+
+  <div className="track-form">
+    <input
+      type="text"
+      id="trackingOrderId"
+      placeholder="Enter your Order ID"
+    />
+
+    <button
+      onClick={() => trackOrder(document.getElementById("trackingOrderId").value)}
+    >
+      Track Order
+    </button>
+  </div>
+
+  {trackingOrder && (
+  <div className="tracking-result">
+    <h3>Order #{trackingOrder.orderId}</h3>
+
+    <p>
+      Current Status: <strong>{trackingOrder.status}</strong>
+    </p>
+
+    {(() => {
+      const currentStatus = String(trackingOrder.status || "").toLowerCase();
+
+const statusIndex = ["pending", "confirmed", "shipped", "delivered"].indexOf(
+  currentStatus 
+);
+      return (
+        <div
+          className="tracking-timeline"
+          style={{
+            "--progress": `${Math.max(0, statusIndex) / 3 * 100}%`
+          }}
+        >
+          {["Pending", "Confirmed", "Shipped", "Delivered"].map((step, index) => (
+            <div
+              key={step}
+              className={`tracking-step ${index <= statusIndex ? "active" : ""}`}
+            >
+              <span className="tracking-dot">{index + 1}</span>
+              <p>{step}</p>
+            </div>
+          ))}
+        </div>
+      );
+    })()}
+  </div>
+)}
+
+{trackingMessage && (
+  <p className="tracking-error">{trackingMessage}</p>
+)}
+</section>
 
             <section className="about section" id="about">
               <p className="eyebrow">OUR PHILOSOPHY</p>
@@ -703,11 +746,39 @@ const matchesCategory =
                   We will contact you regarding delivery and payment.
                 </p>
 
+                <button
+  className="gold-button"
+  onClick={() => {
+  setShowCart(false);
+  setCheckout(false);
+  setPlacedOrder(null);
+  setSelectedProduct(null);
+
+  setTimeout(() => {
+    document.getElementById("track-order")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }, 500);
+}}
+>
+  Track My Order →
+</button>
+
                 <div className="confirmation-details">
                   <p>
                     Order ID:
                     <strong> {placedOrder._id}</strong>
                   </p>
+                  <button
+  className="copy-order-button"
+  onClick={() => {
+    navigator.clipboard.writeText(placedOrder._id);
+    alert("Order ID copied successfully!");
+  }}
+>
+  📋 Copy Order ID
+</button>
 
                   <p>
                     Customer:
