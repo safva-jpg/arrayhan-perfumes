@@ -35,6 +35,37 @@ app.post("/api/orders", async (req, res) => {
   }
 });
 
+app.post("/api/my-orders", async (req, res) => {
+  try {
+    const phone = req.body.phone?.toString().trim();
+
+    if (!phone || !/^\d{10}$/.test(phone)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please enter a valid phone number",
+      });
+    }
+
+    const orders = await Order.find({
+      "customer.phone": phone,
+    })
+      .select("items total status createdAt")
+      .sort({ createdAt: -1 });
+
+    res.json({
+      success: true,
+      orders,
+    });
+  } catch (error) {
+    console.error("My Orders Error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch orders",
+    });
+  }
+});
+
 app.get("/api/orders/:orderId", async (req, res) => {
   try {
     const order = await Order.findById(req.params.orderId);

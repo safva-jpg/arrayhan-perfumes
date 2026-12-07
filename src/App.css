@@ -1634,3 +1634,79 @@ body {
     width: 100%;
   }
 }
+/* My Orders Page */
+.my-orders-page {
+  max-width: 850px;
+  margin: 50px auto;
+  padding: 30px 20px;
+  color: #fff;
+}
+
+.my-orders-page h2 {
+  text-align: center;
+  color: #c9a45c;
+  margin-bottom: 30px;
+}
+
+.my-orders-search {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.my-orders-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #c9a45c;
+  background: #111;
+  color: #fff;
+  border-radius: 6px;
+}
+
+.my-orders-search button,
+.my-order-card button {
+  background: #c9a45c;
+  color: #000;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.my-orders-list {
+  display: grid;
+  gap: 18px;
+}
+
+.my-order-card {
+  padding: 22px;
+  background: #111;
+  border: 1px solid #c9a45c;
+  border-radius: 10px;
+}
+
+.my-order-card h3 {
+  color: #c9a45c;
+  overflow-wrap: anywhere;
+}
+
+.my-order-card p {
+  margin: 12px 0;
+  color: #ddd;
+}
+
+@media (max-width: 600px) {
+  .my-orders-search {
+    flex-direction: column;
+  }
+
+  .my-orders-search button {
+    width: 100%;
+  }
+
+  .my-order-card {
+    padding: 16px;
+  }
+}

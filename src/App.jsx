@@ -121,8 +121,37 @@ function App() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [trackingOrder, setTrackingOrder] = useState(null);
   const [trackingMessage, setTrackingMessage] = useState("");
-
+  const [showMyOrders, setShowMyOrders] = useState(false);
+const [myOrders, setMyOrders] = useState([]);
+const [myOrdersPhone, setMyOrdersPhone] = useState("");
   const [scrollToTrack, setScrollToTrack] = useState(false);
+  async function fetchMyOrders(phone) {
+  try {
+    const response = await fetch(
+      "https://arrayhan-perfumes.onrender.com/api/my-orders",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ phone }),
+      }
+    );
+
+    const data = await response.json();
+
+    if (!data.success) {
+      alert("Unable to fetch orders");
+      return;
+    }
+
+    setMyOrders(data.orders);
+    setMyOrdersPhone(phone);
+    setShowMyOrders(true);
+  } catch (error) {
+    alert("Failed to load orders. Please try again.");
+  }
+}
 
 useEffect(() => {
   if (scrollToTrack && !selectedProduct && !showCart) {
@@ -362,6 +391,53 @@ const matchesCategory =
 
   return (
     <div className="app">
+      {showMyOrders ? (
+  <div className="my-orders-page">
+    <h2>My Orders</h2>
+
+    <div className="my-orders-search">
+      <input
+        type="tel"
+        placeholder="Enter your phone number"
+        value={myOrdersPhone}
+        onChange={(e) => setMyOrdersPhone(e.target.value)}
+      />
+
+      <button onClick={() => fetchMyOrders(myOrdersPhone)}>
+        View My Orders
+      </button>
+      {myOrders.length > 0 && (
+  <div className="my-orders-list">
+    {myOrders.map((order) => (
+      <div className="my-order-card" key={order._id}>
+        <h3>Order #{order._id}</h3>
+
+        <p>Status: {order.status}</p>
+
+        <p>
+          Order Date:{" "}
+          {new Date(order.createdAt).toLocaleDateString()}
+        </p>
+
+        <p>Total: AED {order.total}</p>
+
+        <button
+          onClick={() => {
+            setTrackingOrder(order);
+            setTrackingMessage("");
+            setShowMyOrders(false);
+          }}
+        >
+          Track This Order
+        </button>
+      </div>
+    ))}
+  </div>
+)}
+    </div>
+  </div>
+): (
+  <>
       <header className="navbar">
         <button className="brand" onClick={goHome}>
           <img
@@ -377,26 +453,19 @@ const matchesCategory =
   <a href="#home" onClick={goHome}>Home</a>
   <a href="#collection" onClick={goHome}>Collection</a>
   <a
-  href="#track-order"
+  href="#my-orders"
   onClick={(e) => {
-    e.preventDefault();
-    setPlacedOrder(null);
-    setSelectedProduct(null);
-    setShowCart(false);
-    setCheckout(false);
-    setOrderMessage("");
-    console.log("TRACK ORDER CLICKED");
-    setScrollToTrack(false);
-
-setTimeout(() => {
-  document.getElementById("track-order")?.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-}, 500);
-  }}
+  e.preventDefault();
+  setPlacedOrder(null);
+  setSelectedProduct(null);
+  setShowCart(false);
+  setCheckout(false);
+  setOrderMessage("");
+  setShowMyOrders(true);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}}
 >
-  Track Order
+  My Orders
 </a>
   <a href="#about" onClick={goHome}>About</a>
   <a href="#contact" onClick={goHome}>Contact</a>
@@ -1091,6 +1160,8 @@ const statusIndex = ["pending", "confirmed", "shipped", "delivered"].indexOf(
           All rights reserved.
         </small>
       </footer>
+      </>
+      )}
     </div>
   );
 }
