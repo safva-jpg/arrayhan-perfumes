@@ -1639,12 +1639,14 @@ body {
   max-width: 850px;
   margin: 50px auto;
   padding: 30px 20px;
-  color: #fff;
+  color: #454545;
+  background: #fff;
+  border-radius: 12px;
 }
 
 .my-orders-page h2 {
   text-align: center;
-  color: #c9a45c;
+  color: #c21870;
   margin-bottom: 30px;
 }
 
@@ -1658,21 +1660,30 @@ body {
   flex: 1;
   min-width: 0;
   padding: 13px;
-  border: 1px solid #c9a45c;
-  background: #111;
-  color: #fff;
+  border: 1px solid #78834a;
+  background: #fff;
+  color: #333;
   border-radius: 6px;
+}
+
+.my-orders-search input:focus {
+  outline: 2px solid #c21870;
 }
 
 .my-orders-search button,
 .my-order-card button {
-  background: #c9a45c;
-  color: #000;
+  background: #c21870;
+  color: #fff;
   border: none;
   padding: 12px 20px;
   border-radius: 6px;
   cursor: pointer;
   font-weight: 600;
+}
+
+.my-orders-search button:hover,
+.my-order-card button:hover {
+  background: #a3155e;
 }
 
 .my-orders-list {
@@ -1682,19 +1693,21 @@ body {
 
 .my-order-card {
   padding: 22px;
-  background: #111;
-  border: 1px solid #c9a45c;
+  background: #fff;
+  border: 1px solid #78834a;
+  border-left: 5px solid #78834a;
   border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
 }
 
 .my-order-card h3 {
-  color: #c9a45c;
+  color: #c21870;
   overflow-wrap: anywhere;
 }
 
 .my-order-card p {
   margin: 12px 0;
-  color: #ddd;
+  color: #454545;
 }
 
 @media (max-width: 600px) {
@@ -1708,5 +1721,46 @@ body {
 
   .my-order-card {
     padding: 16px;
+  }
+}
+.my-order-product {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 15px;
+  margin: 15px 0;
+  background: #f8f8f5;
+  border: 1px solid #78834a;
+  border-radius: 10px;
+}
+
+.my-order-product-image {
+  width: 90px;
+  height: 110px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 8px;
+  padding: 5px;
+}
+
+.my-order-product h4 {
+  color: #c21870;
+  margin-bottom: 8px;
+}
+
+.my-order-product p {
+  color: #454545;
+  margin: 5px 0;
+}
+
+@media (max-width: 600px) {
+  .my-order-product {
+    gap: 12px;
+    padding: 10px;
+  }
+
+  .my-order-product-image {
+    width: 75px;
+    height: 95px;
   }
 }

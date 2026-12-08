@@ -370,12 +370,16 @@ const matchesCategory =
   }
 
   function goHome() {
-    setPlacedOrder(null);
-    setSelectedProduct(null);
-    setShowCart(false);
-    setCheckout(false);
-    setOrderMessage("");
-  }
+  setPlacedOrder(null);
+  setSelectedProduct(null);
+  setShowCart(false);
+  setCheckout(false);
+  setShowMyOrders(false);
+  setTrackingOrder(null);
+  setTrackingMessage("");
+  setOrderMessage("");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
   function finishShopping() {
     setPlacedOrder(null);
@@ -391,11 +395,17 @@ const matchesCategory =
 
   return (
     <div className="app">
-      {showMyOrders ? (
+     {showMyOrders ? (
   <div className="my-orders-page">
+    <button className="back-button" onClick={goHome}>
+      ← Back to Home
+    </button>
+
     <h2>My Orders</h2>
 
     <div className="my-orders-search">
+      <h3>View Your Orders</h3>
+
       <input
         type="tel"
         placeholder="Enter your phone number"
@@ -406,37 +416,101 @@ const matchesCategory =
       <button onClick={() => fetchMyOrders(myOrdersPhone)}>
         View My Orders
       </button>
-      {myOrders.length > 0 && (
-  <div className="my-orders-list">
-    {myOrders.map((order) => (
-      <div className="my-order-card" key={order._id}>
-        <h3>Order #{order._id}</h3>
+    </div>
 
-        <p>Status: {order.status}</p>
+    {myOrders.length > 0 && (
+      <div className="my-orders-list">
+        {myOrders.map((order) => (
+          <div className="my-order-card" key={order._id}>
+            <h3>Order #{order._id}</h3>
+            <p>
+              Order Date:{" "}
+              {new Date(order.createdAt).toLocaleDateString()}
+            </p>
+            {order.items?.map((item, index) => (
+  <div className="my-order-product" key={index}>
+    <img
+      src={item.image}
+      alt={item.name}
+      className="my-order-product-image"
+    />
 
-        <p>
-          Order Date:{" "}
-          {new Date(order.createdAt).toLocaleDateString()}
-        </p>
-
-        <p>Total: AED {order.total}</p>
-
-        <button
-          onClick={() => {
-            setTrackingOrder(order);
-            setTrackingMessage("");
-            setShowMyOrders(false);
-          }}
-        >
-          Track This Order
-        </button>
-      </div>
-    ))}
-  </div>
-)}
+    <div>
+      <h4>{item.name}</h4>
+      <p>Size: {item.size}</p>
+      <p>Quantity: {item.quantity}</p>
+      <p>
+  Price: AED {Number(item.price).toFixed(2)}
+  <br />
+  ₹ {getIndiaPrice(Number(item.price)).toLocaleString("en-IN")}
+</p>
     </div>
   </div>
-): (
+))}
+            <p>
+  Total: AED {Number(order.total).toFixed(2)}
+  <br />
+  ₹ {getIndiaPrice(Number(order.total)).toLocaleString("en-IN")}
+</p>
+
+            <button
+              onClick={() => {
+                setTrackingOrder(order);
+                setTrackingMessage("");
+              }}
+            >
+              Track This Order
+            </button>
+
+{trackingOrder?._id === order._id && (
+  <div className="tracking-result">
+    <h3>Order Tracking</h3>
+
+    <p>
+      Current Status: <strong>{order.status}</strong>
+    </p>
+
+    {(() => {
+      const statusIndex = [
+        "pending",
+        "confirmed",
+        "shipped",
+        "delivered"
+      ].indexOf(String(order.status || "").toLowerCase());
+
+      return (
+        <div
+          className="tracking-timeline"
+          style={{
+            "--progress": `${Math.max(0, statusIndex) / 3 * 100}%`
+          }}
+        >
+          {["Pending", "Confirmed", "Shipped", "Delivered"].map(
+            (step, index) => (
+              <div
+                key={step}
+                className={`tracking-step ${
+                  index <= statusIndex ? "active" : ""
+                }`}
+              >
+                <span className="tracking-dot">{index + 1}</span>
+                <p>{step}</p>
+              </div>
+            )
+          )}
+        </div>
+      );
+    })()}
+  </div>
+)}
+
+          </div>
+        ))}
+      </div>
+    )}
+
+    </div>
+) : (
   <>
       <header className="navbar">
         <button className="brand" onClick={goHome}>
@@ -599,68 +673,7 @@ const matchesCategory =
               )}
             </section>
 
-            <section className="track-order section" id="track-order" ref={trackSectionRef}>
-  <div className="section-heading">
-    <p className="eyebrow">ORDER UPDATES</p>
-    <h2>Track Your Order</h2>
-    <p>Enter your Order ID to check your order status.</p>
-  </div>
-
-  <div className="track-form">
-    <input
-      type="text"
-      id="trackingOrderId"
-      placeholder="Enter your Order ID"
-    />
-
-    <button
-      onClick={() => trackOrder(document.getElementById("trackingOrderId").value)}
-    >
-      Track Order
-    </button>
-  </div>
-
-  {trackingOrder && (
-  <div className="tracking-result">
-    <h3>Order #{trackingOrder.orderId}</h3>
-
-    <p>
-      Current Status: <strong>{trackingOrder.status}</strong>
-    </p>
-
-    {(() => {
-      const currentStatus = String(trackingOrder.status || "").toLowerCase();
-
-const statusIndex = ["pending", "confirmed", "shipped", "delivered"].indexOf(
-  currentStatus 
-);
-      return (
-        <div
-          className="tracking-timeline"
-          style={{
-            "--progress": `${Math.max(0, statusIndex) / 3 * 100}%`
-          }}
-        >
-          {["Pending", "Confirmed", "Shipped", "Delivered"].map((step, index) => (
-            <div
-              key={step}
-              className={`tracking-step ${index <= statusIndex ? "active" : ""}`}
-            >
-              <span className="tracking-dot">{index + 1}</span>
-              <p>{step}</p>
-            </div>
-          ))}
-        </div>
-      );
-    })()}
-  </div>
-)}
-
-{trackingMessage && (
-  <p className="tracking-error">{trackingMessage}</p>
-)}
-</section>
-
+            
             <section className="about section" id="about">
               <p className="eyebrow">OUR PHILOSOPHY</p>
               <h2>Fragrance Is Your Signature.</h2>
@@ -822,13 +835,10 @@ const statusIndex = ["pending", "confirmed", "shipped", "delivered"].indexOf(
   setCheckout(false);
   setPlacedOrder(null);
   setSelectedProduct(null);
-
-  setTimeout(() => {
-    document.getElementById("track-order")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-  }, 500);
+  setShowMyOrders(true);
+  setTrackingOrder(null);
+  setTrackingMessage("");
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }}
 >
   Track My Order →
@@ -1161,7 +1171,7 @@ const statusIndex = ["pending", "confirmed", "shipped", "delivered"].indexOf(
         </small>
       </footer>
       </>
-      )}
+)}
     </div>
   );
 }
