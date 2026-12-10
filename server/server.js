@@ -5,6 +5,7 @@ import dotenv from "dotenv";
 import Order from "./models/Order.js";
 import jwt from "jsonwebtoken";
 import Review from "./models/Review.js";
+import Product from "./models/Product.js";
 
 dotenv.config();
 
@@ -175,6 +176,102 @@ app.put("/api/admin/orders/:id/status", verifyAdmin, async (req, res) => {
     res.json({ success: true, order });
   } catch (error) {
     res.status(500).json({ message: "Failed to update order status" });
+  }
+});
+
+// GET ALL PRODUCTS
+app.get("/api/products", async (req, res) => {
+  try {
+    const products = await Product.find().sort({ createdAt: -1 });
+    res.json({ success: true, products });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch products",
+    });
+  }
+});
+
+// ADD PRODUCT
+app.post("/api/admin/products", verifyAdmin, async (req, res) => {
+  try {
+    const { name, category, size, price, image, description } = req.body;
+
+    if (!name?.trim() || !category || !size || price === undefined || Number(price) < 0 || price === "") {
+      return res.status(400).json({
+        success: false,
+        message: "Please enter valid product details",
+      });
+    }
+
+    const product = await Product.create({
+      name,
+      category,
+      size,
+      price: Number(price),
+      image,
+      description,
+    });
+
+    res.status(201).json({
+      success: true,
+      product,
+    });
+  } catch (error) {
+    console.error("Add Product Error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Failed to add product",
+    });
+  }
+});
+
+// EDIT PRODUCT
+app.put("/api/admin/products/:id", verifyAdmin, async (req, res) => {
+  try {
+    const product = await Product.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true, runValidators: true }
+    );
+
+    if (!product) {
+      return res.status(404).json({
+        success: false,
+        message: "Product not found",
+      });
+    }
+
+    res.json({ success: true, product });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Failed to update product",
+    });
+  }
+});
+
+// DELETE PRODUCT
+app.delete("/api/admin/products/:id", verifyAdmin, async (req, res) => {
+  try {
+    const product = await Product.findByIdAndDelete(req.params.id);
+
+    if (!product) {
+      return res.status(404).json({
+        success: false,
+        message: "Product not found",
+      });
+    }
+
+    res.json({
+      success: true,
+      message: "Product deleted successfully",
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Failed to delete product",
+    });
   }
 });
 
