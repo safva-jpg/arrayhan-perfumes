@@ -4,6 +4,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import Order from "./models/Order.js";
 import jwt from "jsonwebtoken";
+import Review from "./models/Review.js";
 
 dotenv.config();
 
@@ -14,6 +15,13 @@ app.use(express.json());
 
 app.get("/", (req, res) => {
   res.send("Arrayhan Perfumes Server is running!");
+});
+
+app.get("/api/test", (req, res) => {
+  res.json({
+    success: true,
+    message: "API is working!"
+  });
 });
 
 app.post("/api/orders", async (req, res) => {
@@ -170,6 +178,58 @@ app.put("/api/admin/orders/:id/status", verifyAdmin, async (req, res) => {
   }
 });
 
+app.get("/api/reviews", async (req, res) => {
+  try {
+    const reviews = await Review.find().sort({ createdAt: -1 });
+    res.json({ success: true, reviews });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch reviews",
+    });
+  }
+});
+
+app.post("/api/reviews", async (req, res) => {
+  try {
+    const { customerName, rating, comment } = req.body;
+
+    if (!customerName?.trim() || !comment?.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "Name and review are required",
+      });
+    }
+
+    if (!Number.isInteger(Number(rating)) ||
+        Number(rating) < 1 ||
+        Number(rating) > 5) {
+      return res.status(400).json({
+        success: false,
+        message: "Please select a rating from 1 to 5",
+      });
+    }
+
+    const review = new Review({
+      customerName,
+      rating: Number(rating),
+      comment,
+    });
+
+    await review.save();
+
+    res.status(201).json({
+      success: true,
+      review,
+    });
+  } catch (error) {
+    console.error("Review Error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Failed to submit review",
+    });
+  }
+});
 const PORT = process.env.PORT || 5000;
 
 mongoose
