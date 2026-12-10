@@ -13,6 +13,18 @@ function Admin() {
   const [password, setPassword] = useState("");
   const [token, setToken] = useState("");
   const [orders, setOrders] = useState([]);
+  const [products, setProducts] = useState([]);
+const [showProductForm, setShowProductForm] = useState(false);
+const [productForm, setProductForm] = useState({
+  name: "",
+  category: "Perfume",
+  size: "",
+  price: "",
+  image: "",
+  description: "",
+});
+
+const [editingProduct, setEditingProduct] = useState(null);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const filteredOrders = orders.filter((order) => {
@@ -46,7 +58,8 @@ const [refreshing, setRefreshing] = useState(false);
       }
 
       setToken(data.token);
-      await fetchOrders(data.token);
+await fetchOrders(data.token);
+await fetchProducts(data.token);
 
     } catch (err) {
       setError(err.message || "Unable to login");
@@ -75,10 +88,99 @@ const [refreshing, setRefreshing] = useState(false);
     }
   }
 
+  async function fetchProducts(adminToken) {
+  try {
+    const response = await fetch(`${API_URL}/api/products`);
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Unable to load products");
+    }
+
+    setProducts(data.products || []);
+  } catch (err) {
+    setError(err.message);
+  }
+}
+
   async function refreshOrders() {
   setRefreshing(true);
   await fetchOrders(token);
   setRefreshing(false);
+}
+
+async function saveProduct(event) {
+  event.preventDefault();
+
+  try {
+    const url = editingProduct
+      ? `${API_URL}/api/admin/products/${editingProduct._id}`
+      : `${API_URL}/api/admin/products`;
+
+    const response = await fetch(url, {
+      method: editingProduct ? "PUT" : "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(productForm),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Failed to save product");
+    }
+
+    alert(editingProduct ? "Product updated!" : "Product added!");
+
+    setProductForm({
+      name: "",
+      category: "Perfume",
+      size: "",
+      price: "",
+      image: "",
+      description: "",
+    });
+
+    setEditingProduct(null);
+    setShowProductForm(false);
+
+    await fetchProducts(token);
+  } catch (error) {
+    alert(error.message);
+  }
+}
+async function deleteProduct(productId) {
+  const confirmDelete = window.confirm(
+    "Are you sure you want to delete this product?"
+  );
+
+  if (!confirmDelete) return;
+
+  try {
+    const response = await fetch(
+      `${API_URL}/api/admin/products/${productId}`,
+      {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Failed to delete product");
+    }
+
+    alert("Product deleted successfully!");
+
+    await fetchProducts(token);
+  } catch (error) {
+    alert(error.message);
+  }
 }
 
   async function updateStatus(orderId, status) {
@@ -154,6 +256,149 @@ const [refreshing, setRefreshing] = useState(false);
           Logout
         </button>
       </div>
+
+      <div className="admin-products-section">
+  <h2>Product Management</h2>
+
+  <button
+    onClick={() => {
+      setEditingProduct(null);
+      setProductForm({
+        name: "",
+        category: "Perfume",
+        size: "",
+        price: "",
+        image: "",
+        description: "",
+      });
+      setShowProductForm(!showProductForm);
+    }}
+  >
+    + Add New Product
+  </button>
+</div>
+
+{showProductForm && (
+  <form className="admin-product-form" onSubmit={saveProduct}>
+    <h3>{editingProduct ? "Edit Product" : "Add New Product"}</h3>
+
+    <input
+      type="text"
+      placeholder="Product Name"
+      value={productForm.name}
+      onChange={(e) =>
+        setProductForm({ ...productForm, name: e.target.value })
+      }
+      required
+    />
+
+    <select
+      value={productForm.category}
+      onChange={(e) =>
+        setProductForm({ ...productForm, category: e.target.value })
+      }
+    >
+      <option value="Perfume">Perfume</option>
+      <option value="Oud">Oud</option>
+      <option value="Attar">Attar</option>
+      <option value="Bakhoor">Bakhoor</option>
+    </select>
+
+    <input
+      type="text"
+      placeholder="Size (e.g. 100ml)"
+      value={productForm.size}
+      onChange={(e) =>
+        setProductForm({ ...productForm, size: e.target.value })
+      }
+      required
+    />
+
+    <input
+      type="number"
+      min="0"
+      step="0.01"
+      placeholder="Price in AED"
+      value={productForm.price}
+      onChange={(e) =>
+        setProductForm({ ...productForm, price: e.target.value })
+      }
+      required
+    />
+
+    <input
+      type="text"
+      placeholder="Product Image Path or URL"
+      value={productForm.image}
+      onChange={(e) =>
+        setProductForm({ ...productForm, image: e.target.value })
+      }
+    />
+
+    <textarea
+      placeholder="Product Description"
+      value={productForm.description}
+      onChange={(e) =>
+        setProductForm({ ...productForm, description: e.target.value })
+      }
+    />
+
+    <button type="submit">
+      {editingProduct ? "Update Product" : "Save Product"}
+    </button>
+
+    <button
+      type="button"
+      onClick={() => {
+        setShowProductForm(false);
+        setEditingProduct(null);
+      }}
+    >
+      Cancel
+    </button>
+  </form>
+)}
+
+<div className="admin-products-list">
+  <h3>All Products ({products.length})</h3>
+
+  {products.length === 0 ? (
+    <p>No products added yet.</p>
+  ) : (
+    products.map((product) => (
+      <div className="admin-product-item" key={product._id}>
+        <div>
+          <h4>{product.name}</h4>
+          <p>{product.category} | {product.size}</p>
+          <p>AED {Number(product.price).toFixed(2)}</p>
+        </div>
+
+        <div>
+          <button
+            onClick={() => {
+              setEditingProduct(product);
+              setProductForm({
+                name: product.name,
+                category: product.category,
+                size: product.size,
+                price: product.price,
+                image: product.image || "",
+                description: product.description || "",
+              });
+              setShowProductForm(true);
+            }}
+          >
+            Edit
+          </button>
+
+          <button onClick={() => deleteProduct(product._id)}>
+            Delete
+          </button>
+        </div>
+      </div>
+    ))
+  )}
+</div>
 
       <div className="admin-summary">
   <div className="summary-card">

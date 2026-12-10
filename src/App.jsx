@@ -17,89 +17,7 @@ const AED_TO_INR = 25.18;
 const getIndiaPrice = (aedPrice) => {
   return Math.round((aedPrice * AED_TO_INR) / 10) * 10;
 };
-const products = [
-  {
-    id: 1,
-    name: "Joyous Oud Marque EDP",
-    category: "Perfume",
-    size: "100ml",
-    price: 37.20,
-    image: "/joyous-oud.jpg.jpeg",
-    description: "Joyous Oud Marque Eau de Parfum by Marque."
-  },
-  {
-    id: 2,
-    name: "Al Dirgham Limited Edition",
-    category: "Perfume",
-    size: "100ml",
-    price: 75,
-    image: "/al-dirgham.jpg.jpeg",
-    description: "Al Dirgham Limited Edition Eau de Parfum."
-  },
-  {
-    id: 3,
-    name: "Saheb Eau De Parfum",
-    category: "Perfume",
-    size: "70ml",
-    price: 70,
-    image: "/saheb.jpg.jpeg",
-    description: "ARD AL ZAAFARAN Saheb Eau de Parfum."
-  },
-  {
-    id: 4,
-    name: "Al Qubqh",
-    category: "Perfume",
-    size: "Size not specified",
-    price: 60,
-    image: "/al-qubqh.jpg.jpeg",
-    description: "ARD AL ZAAFARAN Al Qubqh fragrance."
-  },
-  {
-    id: 5,
-    name: "Tad Angel Inferno Absolu",
-    category: "Perfume",
-    size: "100ml",
-    price: 50,
-    image: "/inferno-absolu.jpg.jpeg",
-    description: "Tad Angel Inferno Absolu Eau de Parfum."
-  },
-  {
-    id: 6,
-    name: "Ghassan Historic Valley",
-    category: "Perfume",
-    size: "Size not specified",
-    price: 80,
-    image: "/historic-valley.jpg.jpeg",
-    description: "Sapore Ghassan Historic Valley fragrance."
-  },
-  {
-    id: 7,
-    name: "Ghassan The Only One",
-    category: "Perfume",
-    size: "Size not specified",
-    price: 80,
-    image: "/the-only-one.jpg.jpeg",
-    description: "Sapore Ghassan The Only One fragrance."
-  },
-  {
-    id: 8,
-    name: "Tad Angel Intrigue Aquatic",
-    category: "Perfume",
-    size: "100ml",
-    price: 50,
-    image: "/intrigue-aquatic.jpg.jpeg",
-    description: "Tad Angel Intrigue Aquatic Eau de Parfum."
-  },
-  {
-    id: 9,
-    name: "Hajar Eau de Parfum",
-    category: "Perfume",
-    size: "Size not specified",
-    price: 65,
-    image: "/hajar.jpg.jpeg",
-    description: "Sapore Hajar Eau de Parfum."
-  }
-];
+
 
 const filters = [
   "All",
@@ -111,7 +29,7 @@ const filters = [
 
 function App() {
   const API_URL = "https://arrayhan-perfumes.onrender.com";
-
+const [products, setProducts] = useState([]);
 const [reviews, setReviews] = useState([]);
 const [reviewName, setReviewName] = useState("");
 const [reviewRating, setReviewRating] = useState(5);
@@ -132,6 +50,24 @@ const [reviewMessage, setReviewMessage] = useState("");
 const [myOrders, setMyOrders] = useState([]);
 const [myOrdersPhone, setMyOrdersPhone] = useState("");
   const [scrollToTrack, setScrollToTrack] = useState(false);
+
+  async function fetchProducts() {
+  try {
+    const response = await fetch(`${API_URL}/api/products`);
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error("Failed to load products");
+    }
+
+    setProducts(data.products || []);
+  } catch (error) {
+    console.error("Products Error:", error);
+  }
+}
+useEffect(() => {
+  fetchProducts();
+}, []);
   async function fetchMyOrders(phone) {
   try {
     const response = await fetch(
@@ -234,39 +170,40 @@ const matchesCategory =
   }
 
   function addToCart(product) {
-    setCart((previousCart) => {
-      const existingItem = previousCart.find(
-        (item) => item.id === product.id
-      );
+  const productId = product._id || product.id;
 
-      if (existingItem) {
-        return previousCart.map((item) =>
-          item.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
-      }
-
-      return [
-        ...previousCart,
-        { ...product, quantity: 1 }
-      ];
-    });
-
-    setOrderMessage("Added to cart successfully!");
-  }
-
-  function changeQuantity(id, amount) {
-    setCart((previousCart) =>
-      previousCart
-        .map((item) =>
-          item.id === id
-            ? { ...item, quantity: item.quantity + amount }
-            : item
-        )
-        .filter((item) => item.quantity > 0)
+  setCart((previousCart) => {
+    const existingItem = previousCart.find(
+      (item) => (item._id || item.id) === productId
     );
-  }
+
+    if (existingItem) {
+      return previousCart.map((item) =>
+        (item._id || item.id) === productId
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      );
+    }
+
+    return [
+      ...previousCart,
+      { ...product, quantity: 1 }
+    ];
+  });
+
+  setOrderMessage("Added to cart successfully!");
+}
+  function changeQuantity(id, amount) {
+  setCart((previousCart) =>
+    previousCart
+      .map((item) =>
+        (item._id || item.id) === id
+          ? { ...item, quantity: item.quantity + amount }
+          : item
+      )
+      .filter((item) => item.quantity > 0)
+  );
+}
 
   function buyNow(product) {
     setPlacedOrder(null);
@@ -326,7 +263,7 @@ const matchesCategory =
     const orderData = {
       customer,
       items: cart.map((item) => ({
-        productId: item.id,
+        productId: item._id || item.id,
         name: item.name,
         price: item.price,
         quantity: item.quantity,
@@ -673,7 +610,7 @@ async function submitReview(e) {
 
               <div className="product-grid">
                 {filteredProducts.map((product) => (
-                  <article className="product-card" key={product.id}>
+                  <article className="product-card" key={product._id || product.id}>
                     <button
                       className="product-image-button"
                       onClick={() => openProduct(product)}
@@ -703,7 +640,7 @@ async function submitReview(e) {
 
                      <div className="product-bottom">
   <p className="product-price">
-    AED {product.price.toFixed(2)}
+    AED {Number(product.price).toFixed(2)}
   </p>
   <p className="product-price">
     ₹ {getIndiaPrice(product.price).toLocaleString("en-IN")}
@@ -1052,7 +989,7 @@ async function submitReview(e) {
                   <>
                     <div className="cart-items">
                       {cart.map((item) => (
-                        <div className="cart-item" key={item.id}>
+                        <div className="cart-item" key={item._id || item.id}>
                           <img src={item.image} alt={item.name} />
 
                           <div className="cart-item-info">
@@ -1066,7 +1003,7 @@ async function submitReview(e) {
 
                           <div className="quantity-controls">
                             <button
-                              onClick={() => changeQuantity(item.id, -1)}
+                              onClick={() => changeQuantity(item._id || item.id, -1)}
                               aria-label="Decrease quantity"
                             >
                               −
@@ -1075,7 +1012,7 @@ async function submitReview(e) {
                             <span>{item.quantity}</span>
 
                             <button
-                              onClick={() => changeQuantity(item.id, 1)}
+                              onClick={() => changeQuantity(item._id || item.id, 1)}
                               aria-label="Increase quantity"
                             >
                               +
