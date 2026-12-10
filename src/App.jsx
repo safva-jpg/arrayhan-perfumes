@@ -110,6 +110,13 @@ const filters = [
 ];
 
 function App() {
+  const API_URL = "https://arrayhan-perfumes.onrender.com";
+
+const [reviews, setReviews] = useState([]);
+const [reviewName, setReviewName] = useState("");
+const [reviewRating, setReviewRating] = useState(5);
+const [reviewComment, setReviewComment] = useState("");
+const [reviewMessage, setReviewMessage] = useState("");
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [cart, setCart] = useState([]);
@@ -164,6 +171,9 @@ useEffect(() => {
     });
   }
 }, [scrollToTrack, selectedProduct, showCart]);
+useEffect(() => {
+  fetchReviews();
+}, []);
 const trackSectionRef = useRef(null);
   const [customer, setCustomer] = useState(initialCustomer);
 
@@ -379,6 +389,51 @@ const matchesCategory =
   setTrackingMessage("");
   setOrderMessage("");
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function fetchReviews() {
+  try {
+    const response = await fetch("https://arrayhan-perfumes.onrender.com/api/reviews");
+    const data = await response.json();
+
+    if (data.success) {
+      setReviews(data.reviews);
+    }
+  } catch (error) {
+    console.log("Failed to load reviews", error);
+  }
+}
+async function submitReview(e) {
+  e.preventDefault();
+  setReviewMessage("");
+
+  try {
+    const response = await fetch("https://arrayhan-perfumes.onrender.com/api/reviews",  {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        customerName: reviewName,
+        rating: reviewRating,
+        comment: reviewComment,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Failed to submit review");
+    }
+
+    setReviewMessage("Thank you for your review!");
+    setReviewName("");
+    setReviewRating(5);
+    setReviewComment("");
+    fetchReviews();
+  } catch (error) {
+    setReviewMessage(error.message);
+  }
 }
 
   function finishShopping() {
@@ -734,6 +789,56 @@ const matchesCategory =
   </a>
 </div>
             </section>
+
+            <section className="reviews section" id="reviews">
+  <p className="eyebrow">CUSTOMER FEEDBACK</p>
+  <h2>Customer Reviews</h2>
+
+  <form onSubmit={submitReview}>
+    <input
+      type="text"
+      placeholder="Your Name"
+      value={reviewName}
+      onChange={(e) => setReviewName(e.target.value)}
+      required
+    />
+
+    <select
+      value={reviewRating}
+      onChange={(e) => setReviewRating(Number(e.target.value))}
+    >
+      <option value={5}>⭐⭐⭐⭐⭐</option>
+      <option value={4}>⭐⭐⭐⭐</option>
+      <option value={3}>⭐⭐⭐</option>
+      <option value={2}>⭐⭐</option>
+      <option value={1}>⭐</option>
+    </select>
+
+    <textarea
+      placeholder="Write your review..."
+      value={reviewComment}
+      onChange={(e) => setReviewComment(e.target.value)}
+      required
+    />
+
+    <button type="submit" className="gold-button">
+      Submit Review
+    </button>
+
+    <p>{reviewMessage}</p>
+  </form>
+
+  <div className="reviews-list">
+    {reviews.map((review) => (
+      <div className="review-card" key={review._id}>
+        <h3>{review.customerName}</h3>
+        <p>{"⭐".repeat(review.rating)}</p>
+        <p>{review.comment}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
           </>
         )}
 
