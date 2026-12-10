@@ -804,17 +804,13 @@ async function submitReview(e) {
                 <p className="eyebrow">ARRAYHAN PERFUMES</p>
                 <h1>{selectedProduct.name}</h1>
 
-                <p className="details-description">
-                  {selectedProduct.description}
-                </p>
-
                 <div className="fragrance-box">
-                  <h3>Product Information</h3>
-                  <p>Size: {selectedProduct.size}</p>
-                  <p className="sample-note">
-                    For more fragrance details, please contact us.
-                  </p>
-                </div>
+  <h3>Product Information</h3>
+  <p>Size: {selectedProduct.size}</p>
+  <p className="sample-note">
+    {selectedProduct.description}
+  </p>
+</div>
 
                 <div className="details-price">
   <div>

@@ -370,7 +370,11 @@ async function deleteProduct(productId) {
         <div>
           <h4>{product.name}</h4>
           <p>{product.category} | {product.size}</p>
-          <p>AED {Number(product.price).toFixed(2)}</p>
+          <p>
+  AED {Number(product.price).toFixed(2)}
+  {" | "}
+  ₹{Math.round(Number(product.price) * 25.18)}
+</p>
         </div>
 
         <div>
