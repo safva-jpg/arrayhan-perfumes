@@ -30,6 +30,7 @@ const filters = [
 function App() {
   const API_URL = "https://arrayhan-perfumes.onrender.com";
 const [products, setProducts] = useState([]);
+const [activeHeroSlide, setActiveHeroSlide] = useState(0);
 const [reviews, setReviews] = useState([]);
 const [reviewName, setReviewName] = useState("");
 const [reviewRating, setReviewRating] = useState(5);
@@ -68,6 +69,7 @@ const [myOrdersPhone, setMyOrdersPhone] = useState("");
 useEffect(() => {
   fetchProducts();
 }, []);
+
   async function fetchMyOrders(phone) {
   try {
     const response = await fetch(
