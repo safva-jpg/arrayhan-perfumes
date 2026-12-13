@@ -29,6 +29,7 @@ function App() {
 
   const [cart, setCart] = useState([]);
   const [showCart, setShowCart] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [checkout, setCheckout] = useState(false);
 
   const [selectedProduct, setSelectedProduct] = useState(null);
@@ -474,7 +475,14 @@ function App() {
         </section>
       ) : (
         <>
+        
           <header className="navbar">
+            <button
+  className="menu-toggle"
+  onClick={() => setMenuOpen(!menuOpen)}
+>
+  ☰
+</button>
             <button className="brand" onClick={goHome}>
               <img src="/arrayhan-logo.png.jpeg" alt="Arrayhan Perfumes" />
               <span className="brand-name">
@@ -483,30 +491,50 @@ function App() {
               </span>
             </button>
 
-            <nav className="nav-links">
-              <a href="#home" onClick={goHome}>Home</a>
-              <a href="#collection" onClick={goHome}>Collection</a>
-              <a
-                href="#my-orders"
-                onClick={(event) => {
-                  event.preventDefault();
-                  setSelectedProduct(null);
-                  setShowCart(false);
-                  setCheckout(false);
-                  setPlacedOrder(null);
-                  setShowMyOrders(true);
-                  setMyOrders([]);
-                  setTrackingOrder(null);
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-              >
-                My Orders
-              </a>
-              <a href="#about" onClick={goHome}>Our Story</a>
-              <a href="#contact" onClick={goHome}>Contact</a>
-            </nav>
+              <nav className={`nav-links ${menuOpen ? "active" : ""}`}>
+  <a href="#home" onClick={() => {
+    setMenuOpen(false);
+    goHome();
+  }}>Home</a>
 
-            <button className="cart-button" onClick={openCart}>
+  <a href="#collection" onClick={() => {
+    setMenuOpen(false);
+    goHome();
+  }}>Collection</a>
+
+  <a
+    href="#my-orders"
+    onClick={(event) => {
+      event.preventDefault();
+      setMenuOpen(false);
+      setSelectedProduct(null);
+      setShowCart(false);
+      setCheckout(false);
+      setPlacedOrder(null);
+      setShowMyOrders(true);
+      setMyOrders([]);
+      setTrackingOrder(null);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }}
+  >
+    My Orders
+  </a>
+
+  <a href="#about" onClick={() => {
+    setMenuOpen(false);
+    goHome();
+  }}>Our Story</a>
+
+  <a href="#contact" onClick={() => {
+    setMenuOpen(false);
+    goHome();
+  }}>Contact</a>
+</nav>
+
+            <button className="cart-button" onClick={() => {
+  setMenuOpen(false);
+  openCart();
+}}>
               🛍️ Cart <span>{cartCount}</span>
             </button>
           </header>
@@ -515,6 +543,15 @@ function App() {
             {!selectedProduct && !showCart && (
               <>
                 {/* HERO BANNER */}
+
+                <section className="oud-rose-slider">
+  <div className="oud-rose-slide">
+    <img
+      src="/oud-rose-banner.jpg.jpeg"
+      alt="Arrayhan Oud and Rose Perfume"
+    />
+  </div>
+</section>
 
                 <section className="luxury-hero" id="home">
                   <div className="luxury-hero-content">
@@ -626,6 +663,7 @@ function App() {
                     ))}
                   </div>
 
+
                   <div className="center-button">
                     <a href="#collection" className="gold-button">
                       EXPLORE ALL FRAGRANCES →
@@ -633,31 +671,7 @@ function App() {
                   </div>
                 </section>
 
-                {/* COLLECTION BANNER */}
-
-                <section className="collection-story">
-                  <div className="collection-story-content">
-                    <p className="eyebrow">THE ARRAYHAN COLLECTION</p>
-                    <h2>
-                      Find the Scent
-                      <br />
-                      That Defines You.
-                    </h2>
-                    <p>
-                      From captivating Oud to delicate floral notes,
-                      discover a fragrance that feels uniquely yours.
-                    </p>
-                    <a href="#collection" className="gold-button">
-                      SHOP THE COLLECTION →
-                    </a>
-                  </div>
-                  <div className="collection-story-decoration">
-                    <span>ARABIAN</span>
-                    <strong>ESSENCE</strong>
-                    <span>TIMELESS FRAGRANCE</span>
-                  </div>
-                </section>
-
+                
                 {/* ALL PRODUCTS */}
 
                 <section className="collection section" id="collection">

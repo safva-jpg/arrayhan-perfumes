@@ -1552,3 +1552,141 @@ a {
     overflow-x: hidden !important;
   }
 }
+/* OUD & ROSE TOP SLIDING BANNER */
+
+.oud-rose-banner {
+  width: 100%;
+  min-height: 430px;
+  padding: 45px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  overflow: hidden;
+  background: linear-gradient(120deg, #f8e9e5, #efd0d0, #f9eee7);
+  color: #70283d;
+  box-sizing: border-box;
+}
+
+.oud-rose-content {
+  flex: 1;
+  max-width: 550px;
+}
+
+.oud-rose-content > p:first-child {
+  letter-spacing: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.oud-rose-content h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.08;
+  margin: 22px 0;
+}
+
+.oud-rose-content h2 span {
+  font-style: italic;
+  color: #a64c68;
+}
+
+.oud-rose-content h3 {
+  letter-spacing: 5px;
+}
+
+.oud-rose-content a {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 28px;
+  background: #782b43;
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.oud-rose-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.oud-rose-image img {
+  width: 100%;
+  max-width: 300px;
+  height: 350px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .oud-rose-banner {
+    min-height: auto;
+    padding: 35px 22px;
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .oud-rose-content h2 {
+    font-size: 38px;
+  }
+
+  .oud-rose-image img {
+    height: 280px;
+  }
+}
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #8b536b;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 5px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    position: sticky;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .menu-toggle {
+    display: block !important;
+    order: 1;
+  }
+
+  .brand {
+    order: 2;
+  }
+
+  .cart-button {
+    order: 3;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-links.active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: #fff8f5;
+    z-index: 1000;
+  }
+}
