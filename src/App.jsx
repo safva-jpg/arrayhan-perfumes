@@ -539,23 +539,18 @@ function App() {
                     </a>
 
                     <div className="hero-caption">
-                      <span>EXCLUSIVE FRAGRANCES</span>
+                      <span>EXCLUSIVE FRAGRANCES   </span>
                       <span>TIMELESS ELEGANCE</span>
                     </div>
                   </div>
 
                   <div className="luxury-hero-image">
-                    {products.length > 0 && (
-                      <img
-                        src={products[0].image}
-                        alt={products[0].name}
-                      />
-                    )}
-                    <div className="hero-image-caption">
-                      <span>ARRAYHAN PERFUMES</span>
-                      <small>FEEL THE BEST.</small>
-                    </div>
-                  </div>
+  <img
+    src="/arrayhan-logo.png.jpeg"
+    alt="Arrayhan Perfumes Logo"
+    className="hero-logo"
+  />
+</div>
                 </section>
 
                 {/* BRAND PROMISE */}
