@@ -1697,9 +1697,13 @@ a {
   }
 
   .cart-button {
-    order: 3;
-  }
+  order: 3;
+}
 
+.wishlist-button {
+  order: 4;
+  margin-left: 8px;
+}
   .nav-links {
     display: none;
   }
