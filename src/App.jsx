@@ -51,7 +51,6 @@ function App() {
 
   useEffect(() => {
     fetchProducts();
-    fetchReviews();
   }, []);
 
   async function fetchProducts() {
@@ -69,19 +68,33 @@ function App() {
     }
   }
 
-  async function fetchReviews() {
-    try {
-      const response = await fetch(`${API_URL}/api/reviews`);
-      const data = await response.json();
-
-      if (data.success) {
-        setReviews(data.reviews || []);
-      }
-    } catch (error) {
-      console.log("Failed to load reviews", error);
-    }
+  async function fetchReviews(productId) {
+  if (!productId) {
+    setReviews([]);
+    return;
   }
 
+  try {
+    const response = await fetch(
+      `${API_URL}/api/reviews?productId=${productId}`
+    );
+
+    const data = await response.json();
+console.log(
+  "Reviews for product:",
+  productId,
+  data.reviews.map((review) => ({
+    name: review.customerName,
+    productId: review.productId,
+  }))
+);
+    if (data.success) {
+      setReviews(data.reviews || []);
+    }
+  } catch (error) {
+    console.log("Failed to load reviews", error);
+  }
+}
   async function fetchMyOrders(phone) {
     if (!/^\d{10}$/.test(phone)) {
       alert("Please enter a valid 10-digit phone number.");
@@ -122,10 +135,11 @@ function App() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          customerName: reviewName,
-          rating: reviewRating,
-          comment: reviewComment,
-        }),
+  customerName: reviewName,
+  rating: reviewRating,
+  comment: reviewComment,
+  productId: selectedProduct._id,
+}),
       });
 
       const data = await response.json();
@@ -139,7 +153,7 @@ function App() {
       setReviewRating(5);
       setReviewComment("");
 
-      fetchReviews();
+      fetchReviews(selectedProduct._id);
     } catch (error) {
       setReviewMessage(error.message);
     }
@@ -183,14 +197,20 @@ function App() {
   }
 
   function openProduct(product) {
-    setPlacedOrder(null);
-    setSelectedProduct(product);
-    setShowCart(false);
-    setShowMyOrders(false);
-    setOrderMessage("");
+  setPlacedOrder(null);
+  setSelectedProduct(product);
+  setShowCart(false);
+  setShowMyOrders(false);
+  setOrderMessage("");
+  setReviewMessage("");
+  setReviewName("");
+  setReviewRating(5);
+  setReviewComment("");
+console.log("Product:", product.name, "ID:", product._id);
+  fetchReviews(product._id);
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
   function addToCart(product) {
     const productId = product._id || product.id;
@@ -786,58 +806,6 @@ function App() {
                   </div>
                 </section>
 
-                {/* REVIEWS */}
-
-                <section className="reviews section" id="reviews">
-                  <p className="eyebrow">CUSTOMER EXPERIENCES</p>
-                  <h2>Words That Inspire Us</h2>
-
-                  <form onSubmit={submitReview}>
-                    <input
-                      type="text"
-                      placeholder="Your Name"
-                      value={reviewName}
-                      onChange={(event) => setReviewName(event.target.value)}
-                      required
-                    />
-
-                    <select
-                      value={reviewRating}
-                      onChange={(event) =>
-                        setReviewRating(Number(event.target.value))
-                      }
-                    >
-                      <option value={5}>⭐⭐⭐⭐⭐</option>
-                      <option value={4}>⭐⭐⭐⭐</option>
-                      <option value={3}>⭐⭐⭐</option>
-                      <option value={2}>⭐⭐</option>
-                      <option value={1}>⭐</option>
-                    </select>
-
-                    <textarea
-                      placeholder="Write your review..."
-                      value={reviewComment}
-                      onChange={(event) => setReviewComment(event.target.value)}
-                      required
-                    />
-
-                    <button type="submit" className="gold-button">
-                      Submit Review
-                    </button>
-
-                    <p>{reviewMessage}</p>
-                  </form>
-
-                  <div className="reviews-list">
-                    {reviews.map((review) => (
-                      <div className="review-card" key={review._id}>
-                        <h3>{review.customerName}</h3>
-                        <p>{"⭐".repeat(review.rating)}</p>
-                        <p>{review.comment}</p>
-                      </div>
-                    ))}
-                  </div>
-                </section>
 
                 {/* CONTACT */}
 
@@ -968,6 +936,57 @@ function App() {
                     </p>
                   </div>
                 </div>
+                <div className="reviews section" id="reviews">
+  <p className="eyebrow">CUSTOMER EXPERIENCES</p>
+  <h2>Reviews for {selectedProduct.name}</h2>
+  <p>{reviews.length} Customer Reviews</p>
+
+  <form onSubmit={submitReview}>
+    <input
+      type="text"
+      placeholder="Your Name"
+      value={reviewName}
+      onChange={(event) => setReviewName(event.target.value)}
+      required
+    />
+
+    <select
+      value={reviewRating}
+      onChange={(event) =>
+        setReviewRating(Number(event.target.value))
+      }
+    >
+      <option value={5}>⭐⭐⭐⭐⭐</option>
+      <option value={4}>⭐⭐⭐⭐</option>
+      <option value={3}>⭐⭐⭐</option>
+      <option value={2}>⭐⭐</option>
+      <option value={1}>⭐</option>
+    </select>
+
+    <textarea
+      placeholder="Write your review..."
+      value={reviewComment}
+      onChange={(event) => setReviewComment(event.target.value)}
+      required
+    />
+
+    <button type="submit" className="gold-button">
+      Submit Review
+    </button>
+
+    <p>{reviewMessage}</p>
+  </form>
+
+  <div className="reviews-list">
+    {reviews.map((review) => (
+      <div className="review-card" key={review._id}>
+        <h3>{review.customerName}</h3>
+        <p>{"⭐".repeat(review.rating)}</p>
+        <p>{review.comment}</p>
+      </div>
+    ))}
+  </div>
+</div>
               </section>
             )}
 

@@ -7,6 +7,11 @@ const reviewSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+    productId: {
+  type: mongoose.Schema.Types.ObjectId,
+  ref: "Product",
+  required: true,
+},
     rating: {
       type: Number,
       required: true,
@@ -18,6 +23,7 @@ const reviewSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+
   },
   { timestamps: true }
 );

@@ -277,7 +277,12 @@ app.delete("/api/admin/products/:id", verifyAdmin, async (req, res) => {
 
 app.get("/api/reviews", async (req, res) => {
   try {
-    const reviews = await Review.find().sort({ createdAt: -1 });
+    const { productId } = req.query;
+
+    const reviews = await Review.find({ productId }).sort({
+      createdAt: -1,
+    });
+
     res.json({ success: true, reviews });
   } catch (error) {
     res.status(500).json({
@@ -289,18 +294,27 @@ app.get("/api/reviews", async (req, res) => {
 
 app.post("/api/reviews", async (req, res) => {
   try {
-    const { customerName, rating, comment } = req.body;
+    const { customerName, rating, comment, productId } = req.body;
 
-    if (!customerName?.trim() || !comment?.trim()) {
+    if (!customerName?.trim() || !comment?.trim() || !productId) {
       return res.status(400).json({
         success: false,
-        message: "Name and review are required",
+        message: "Name, review and product are required",
       });
     }
 
-    if (!Number.isInteger(Number(rating)) ||
-        Number(rating) < 1 ||
-        Number(rating) > 5) {
+    if (!mongoose.Types.ObjectId.isValid(productId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid product",
+      });
+    }
+
+    if (
+      !Number.isInteger(Number(rating)) ||
+      Number(rating) < 1 ||
+      Number(rating) > 5
+    ) {
       return res.status(400).json({
         success: false,
         message: "Please select a rating from 1 to 5",
@@ -311,6 +325,7 @@ app.post("/api/reviews", async (req, res) => {
       customerName,
       rating: Number(rating),
       comment,
+      productId,
     });
 
     await review.save();
