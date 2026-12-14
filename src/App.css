@@ -141,7 +141,18 @@ a {
 @media (max-width: 768px) {
   .cart-button,
   .wishlist-button {
-    margin-left: auto;
+    padding: 8px 10px;
+    font-size: 10px;
+    white-space: nowrap;
+    margin-left: 0;
+  }
+
+  .cart-button span,
+  .wishlist-button span {
+    min-width: 17px;
+    height: 17px;
+    font-size: 10px;
+    margin-left: 3px;
   }
 }
 
@@ -156,6 +167,7 @@ a {
   background: white;
   color: var(--primary);
 }
+
 .wishlist-button {
   padding: 11px 16px;
   border: 1px solid var(--primary);
@@ -176,7 +188,6 @@ a {
   background: white;
   color: var(--primary);
 }
-
 /* LUXURY HERO */
 
 .luxury-hero {
