@@ -29,6 +29,10 @@ function App() {
 
   const [cart, setCart] = useState([]);
   const [showCart, setShowCart] = useState(false);
+  const [wishlist, setWishlist] = useState(
+  JSON.parse(localStorage.getItem("arrayhanWishlist") || "[]")
+);
+const [showWishlist, setShowWishlist] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [checkout, setCheckout] = useState(false);
 
@@ -271,6 +275,32 @@ console.log("Product:", product.name, "ID:", product._id);
 
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+  function openWishlist() {
+  setPlacedOrder(null);
+  setSelectedProduct(null);
+  setShowCart(false);
+  setShowMyOrders(false);
+  setShowWishlist(true);
+  setCheckout(false);
+  setOrderMessage("");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function toggleWishlist(product) {
+  const exists = wishlist.some(
+    (item) => item._id === product._id
+  );
+
+  const updatedWishlist = exists
+    ? wishlist.filter((item) => item._id !== product._id)
+    : [...wishlist, product];
+
+  setWishlist(updatedWishlist);
+  localStorage.setItem(
+    "arrayhanWishlist",
+    JSON.stringify(updatedWishlist)
+  );
+}
 
   function updateCustomer(event) {
     const { name, value } = event.target;
@@ -368,7 +398,7 @@ console.log("Product:", product.name, "ID:", product._id);
 
       {!showMyOrders && (
         <div className="announcement-bar">
-          <p>DISCOVER THE ART OF ARABIAN FRAGRANCE</p>
+          <p>DISCOVER THE ART OF FRAGRANCE</p>
         </div>
       )}
 
@@ -553,14 +583,53 @@ console.log("Product:", product.name, "ID:", product._id);
 
             <button className="cart-button" onClick={() => {
   setMenuOpen(false);
+  setShowWishlist(false);
   openCart();
 }}>
-              🛍️ Cart <span>{cartCount}</span>
-            </button>
+  🛍️ Cart <span>{cartCount}</span>
+</button>
+
+<button className="wishlist-button" onClick={() => {
+  setMenuOpen(false);
+  openWishlist();
+}}>
+  ❤️ Wishlist <span>{wishlist.length}</span>
+</button>
           </header>
 
           <main>
-            {!selectedProduct && !showCart && (
+            {showWishlist && (
+  <section className="wishlist-section">
+    <h2>My Wishlist ❤️</h2>
+
+    {wishlist.length === 0 ? (
+      <p>Your wishlist is empty.</p>
+    ) : (
+      <div className="products-grid">
+        {wishlist.map((product) => (
+          <div className="product-card" key={product._id}>
+            <img src={product.image} alt={product.name} />
+
+            <h3>{product.name}</h3>
+
+            <button onClick={() => openProduct(product)}>
+              View Product
+            </button>
+
+            <button onClick={() => toggleWishlist(product)}>
+              Remove ❤️
+            </button>
+          </div>
+        ))}
+      </div>
+    )}
+
+    <button onClick={() => setShowWishlist(false)}>
+      Continue Shopping
+    </button>
+  </section>
+)}
+            {!selectedProduct && !showCart && !showWishlist &&(
               <>
                 {/* HERO BANNER */}
 
@@ -586,7 +655,7 @@ console.log("Product:", product.name, "ID:", product._id);
                     </h1>
 
                     <p>
-                      Discover a world of captivating Arabian fragrances.
+                      Discover a world of captivating fragrances.
                       Crafted to express your individuality and leave
                       an unforgettable impression.
                     </p>
@@ -619,7 +688,7 @@ console.log("Product:", product.name, "ID:", product._id);
                   </div>
                   <div>
                     <span>✧</span>
-                    <p>ARABIAN INSPIRATION</p>
+                    <p>EXQUISITE FRAGRANCE COLLECTION</p>
                   </div>
                   <div>
                     <span>✧</span>
@@ -641,6 +710,14 @@ console.log("Product:", product.name, "ID:", product._id);
                   <div className="product-grid">
                     {featuredProducts.map((product) => (
                       <article className="product-card" key={product._id || product.id}>
+                        <button
+  className="wishlist-heart"
+  onClick={() => toggleWishlist(product)}
+>
+  {wishlist.some(
+    (item) => (item._id || item.id) === (product._id || product.id)
+  ) ? "❤️" : "🤍"}
+</button>
                         <button
                           className="product-image-button"
                           onClick={() => openProduct(product)}
@@ -732,6 +809,14 @@ console.log("Product:", product.name, "ID:", product._id);
                         className="product-card"
                         key={product._id || product.id}
                       >
+                        <button
+  className="wishlist-heart"
+  onClick={() => toggleWishlist(product)}
+>
+  {wishlist.some(
+    (item) => (item._id || item.id) === (product._id || product.id)
+  ) ? "❤️" : "🤍"}
+</button>
                         <button
                           className="product-image-button"
                           onClick={() => openProduct(product)}
