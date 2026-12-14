@@ -1768,44 +1768,77 @@ a {
 
 @media (max-width: 768px) {
   .navbar {
-    position: sticky;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
+  position: sticky;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 10px;
+  box-sizing: border-box;
+}
 
-  .menu-toggle {
-    display: block !important;
-    order: 1;
-  }
+.menu-toggle {
+  display: block !important;
+  order: 1;
+  flex: 0 0 auto;
+  padding: 5px;
+}
 
-  .brand {
-    order: 2;
-  }
+.brand {
+  order: 2;
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 4px;
+  margin: 0;
+}
 
-  .cart-button {
+.brand img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.navbar-actions {
   order: 3;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
 }
 
+.cart-button,
 .wishlist-button {
-  order: 4;
-  margin-left: 8px;
+  padding: 6px 7px;
+  font-size: 9px;
+  white-space: nowrap;
+  margin: 0;
 }
-  .nav-links {
-    display: none;
-  }
 
-  .nav-links.active {
-    display: flex;
-    flex-direction: column;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    padding: 20px;
-    background: #fff8f5;
-    z-index: 1000;
-  }
+.nav-links {
+  display: none;
+}
+
+.nav-links.active {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+  background: #fff8f5;
+  z-index: 1000;
+}
 }
 .oud-rose-slider {
   overflow: hidden;
@@ -1857,4 +1890,62 @@ a {
   cursor: pointer;
   box-shadow: none;
   padding: 8px;
+}
+/* FINAL MOBILE NAVBAR FIX */
+
+@media (max-width: 768px) {
+  .navbar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    padding: 8px 6px !important;
+    width: 100%;
+  }
+
+  .menu-toggle {
+    flex: 0 0 auto !important;
+    order: 1 !important;
+  }
+
+  .brand {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    order: 2 !important;
+    margin: 0 !important;
+    gap: 3px !important;
+  }
+
+  .brand img {
+    width: 26px !important;
+    height: 26px !important;
+  }
+
+  .brand-name {
+    font-size: 9px !important;
+    white-space: nowrap;
+  }
+
+  .navbar-actions {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    order: 3 !important;
+    gap: 3px !important;
+  }
+
+  .cart-button,
+  .wishlist-button {
+    padding: 6px 5px !important;
+    font-size: 8px !important;
+    white-space: nowrap !important;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-links.active {
+    display: flex;
+    flex-direction: column;
+  }
 }
