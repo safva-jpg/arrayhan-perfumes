@@ -527,75 +527,78 @@ function toggleWishlist(product) {
         <>
         
           <header className="navbar">
-            <button
-  className="menu-toggle"
-  onClick={() => setMenuOpen(!menuOpen)}
->
-  ☰
-</button>
-            <button className="brand" onClick={goHome}>
-              <img src="/arrayhan-logo.png.jpeg" alt="Arrayhan Perfumes" />
-              <span className="brand-name">
-                ARRAYHAN
-                <small>PERFUMES</small>
-              </span>
-            </button>
-
-              <nav className={`nav-links ${menuOpen ? "active" : ""}`}>
-  <a href="#home" onClick={() => {
-    setMenuOpen(false);
-    goHome();
-  }}>Home</a>
-
-  <a href="#collection" onClick={() => {
-    setMenuOpen(false);
-    goHome();
-  }}>Collection</a>
-
-  <a
-    href="#my-orders"
-    onClick={(event) => {
-      event.preventDefault();
-      setMenuOpen(false);
-      setSelectedProduct(null);
-      setShowCart(false);
-      setCheckout(false);
-      setPlacedOrder(null);
-      setShowMyOrders(true);
-      setMyOrders([]);
-      setTrackingOrder(null);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }}
+  <button
+    className="menu-toggle"
+    onClick={() => setMenuOpen(!menuOpen)}
   >
-    My Orders
-  </a>
+    ☰
+  </button>
 
-  <a href="#about" onClick={() => {
-    setMenuOpen(false);
-    goHome();
-  }}>Our Story</a>
+  <button className="brand" onClick={goHome}>
+    <img src="/arrayhan-logo.png.jpeg" alt="Arrayhan Perfumes" />
+    <span className="brand-name">
+      ARRAYHAN
+      <small>PERFUMES</small>
+    </span>
+  </button>
 
-  <a href="#contact" onClick={() => {
-    setMenuOpen(false);
-    goHome();
-  }}>Contact</a>
-</nav>
+  <nav className={`nav-links ${menuOpen ? "active" : ""}`}>
+    <a href="#home" onClick={() => {
+      setMenuOpen(false);
+      goHome();
+    }}>Home</a>
 
-            <button className="cart-button" onClick={() => {
-  setMenuOpen(false);
-  setShowWishlist(false);
-  openCart();
-}}>
-  🛍️ Cart <span>{cartCount}</span>
-</button>
+    <a href="#collection" onClick={() => {
+      setMenuOpen(false);
+      goHome();
+    }}>Collection</a>
 
-<button className="wishlist-button" onClick={() => {
-  setMenuOpen(false);
-  openWishlist();
-}}>
-  ❤️ Wishlist <span>{wishlist.length}</span>
-</button>
-          </header>
+    <a
+      href="#my-orders"
+      onClick={(event) => {
+        event.preventDefault();
+        setMenuOpen(false);
+        setSelectedProduct(null);
+        setShowCart(false);
+        setCheckout(false);
+        setPlacedOrder(null);
+        setShowMyOrders(true);
+        setMyOrders([]);
+        setTrackingOrder(null);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }}
+    >
+      My Orders
+    </a>
+
+    <a href="#about" onClick={() => {
+      setMenuOpen(false);
+      goHome();
+    }}>Our Story</a>
+
+    <a href="#contact" onClick={() => {
+      setMenuOpen(false);
+      goHome();
+    }}>Contact</a>
+  </nav>
+
+  <div className="navbar-actions">
+    <button className="wishlist-button" onClick={() => {
+      setMenuOpen(false);
+      openWishlist();
+    }}>
+      ❤️ Wishlist <span>{wishlist.length}</span>
+    </button>
+
+    <button className="cart-button" onClick={() => {
+      setMenuOpen(false);
+      setShowWishlist(false);
+      openCart();
+    }}>
+      🛍️ Cart <span>{cartCount}</span>
+    </button>
+  </div>
+</header>
 
           <main>
             {showWishlist && (
