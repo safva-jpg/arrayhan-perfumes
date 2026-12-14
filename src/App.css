@@ -1690,3 +1690,42 @@ a {
     z-index: 1000;
   }
 }
+.oud-rose-slider {
+  overflow: hidden;
+}
+
+.oud-rose-slide {
+  overflow: hidden;
+}
+
+.oud-rose-slide img {
+  animation: oudRoseZoom 12s ease-in-out infinite alternate;
+}
+
+@keyframes oudRoseZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+@media (max-width: 768px) {
+  .oud-rose-slider {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+  }
+
+  .oud-rose-slide {
+    width: 100%;
+    height: 100%;
+  }
+
+  .oud-rose-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+}
