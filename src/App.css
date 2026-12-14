@@ -138,6 +138,12 @@ a {
   color: white;
   font-size: 12px;
 }
+@media (max-width: 768px) {
+  .cart-button,
+  .wishlist-button {
+    margin-left: auto;
+  }
+}
 
 .cart-button span {
   display: inline-flex;
