@@ -13,7 +13,9 @@ const orderSchema = new mongoose.Schema(
 
     items: [
       {
-        productId: Number,
+        productId: {
+  type: mongoose.Schema.Types.Mixed,
+},
         name: String,
         price: Number,
         quantity: Number,

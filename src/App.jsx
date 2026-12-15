@@ -204,6 +204,7 @@ console.log(
   setPlacedOrder(null);
   setSelectedProduct(product);
   setShowCart(false);
+  setShowWishlist(false);
   setShowMyOrders(false);
   setOrderMessage("");
   setReviewMessage("");
@@ -608,28 +609,44 @@ function toggleWishlist(product) {
     {wishlist.length === 0 ? (
       <p>Your wishlist is empty.</p>
     ) : (
-      <div className="products-grid">
+      <div className="wishlist-products-grid">
         {wishlist.map((product) => (
           <div className="product-card" key={product._id}>
-            <img src={product.image} alt={product.name} />
+            <img
+  className="wishlist-product-image"
+  src={product.image}
+  alt={product.name}
+/>
+<div className="wishlist-product-info">
+<h3>{product.name}</h3>
+</div>
 
-            <h3>{product.name}</h3>
+            <div className="wishlist-product-actions">
+  <button
+    className="wishlist-view-button"
+    onClick={() => openProduct(product)}
+  >
+    View Product
+  </button>
 
-            <button onClick={() => openProduct(product)}>
-              View Product
-            </button>
-
-            <button onClick={() => toggleWishlist(product)}>
-              Remove ❤️
-            </button>
+  <button
+    className="wishlist-remove-button"
+    onClick={() => toggleWishlist(product)}
+  >
+    Remove ❤️
+  </button>
+</div>
           </div>
         ))}
       </div>
     )}
 
-    <button onClick={() => setShowWishlist(false)}>
-      Continue Shopping
-    </button>
+    <button
+  className="wishlist-continue-button"
+  onClick={() => setShowWishlist(false)}
+>
+  Continue Shopping
+</button>
   </section>
 )}
             {!selectedProduct && !showCart && !showWishlist &&(
@@ -747,10 +764,13 @@ function toggleWishlist(product) {
                           <p className="product-subtitle">{product.size}</p>
 
                           <div className="product-bottom">
-                            <p className="product-price">
-                              AED {Number(product.price).toFixed(2)}
-                            </p>
+  <p className="product-price">
+    AED {Number(product.price).toFixed(2)}
+  </p>
 
+  <p className="product-price">
+    ₹ {getIndiaPrice(product.price).toLocaleString("en-IN")}
+  </p>
                             <button
                               className="details-button"
                               onClick={() => openProduct(product)}
@@ -846,14 +866,15 @@ function toggleWishlist(product) {
                           <p className="product-subtitle">{product.size}</p>
 
                           <div className="product-bottom">
-                            <div>
-                              <p className="product-price">
-                                AED {Number(product.price).toFixed(2)}
-                              </p>
-                              <p className="product-price">
-                                ₹ {getIndiaPrice(product.price).toLocaleString("en-IN")}
-                              </p>
-                            </div>
+  <div className="product-prices">
+  <p className="product-price">
+    AED {Number(product.price).toFixed(2)}
+  </p>
+
+  <p className="product-price">
+    ₹ {getIndiaPrice(product.price).toLocaleString("en-IN")}
+  </p>
+</div>
 
                             <button
                               className="details-button"
@@ -957,11 +978,20 @@ function toggleWishlist(product) {
             {selectedProduct && (
               <section className="details-page section">
                 <button
-                  className="back-button"
-                  onClick={() => setSelectedProduct(null)}
-                >
-                  ← Back to Collection
-                </button>
+  className="back-button"
+  onClick={() => {
+    setSelectedProduct(null);
+
+    setTimeout(() => {
+      document.getElementById("collection")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 100);
+  }}
+>
+  ← Back to Collection
+</button>
 
                 <div className="details-layout">
                   <div className="details-image-wrap">
@@ -989,14 +1019,14 @@ function toggleWishlist(product) {
                     </div>
 
                     <div className="details-price">
-                      <p>
-                        AED {Number(selectedProduct.price).toFixed(2)}
-                      </p>
-                      <p>
-                        ₹ {getIndiaPrice(selectedProduct.price).toLocaleString("en-IN")}
-                      </p>
-                      <span>{selectedProduct.size}</span>
-                    </div>
+  <p>
+    AED {Number(selectedProduct.price).toFixed(2)}
+  </p>
+
+  <p>
+    ₹ {getIndiaPrice(selectedProduct.price).toLocaleString("en-IN")}
+  </p>
+</div>
 
                     <div className="details-actions">
                       <button
@@ -1343,8 +1373,10 @@ function toggleWishlist(product) {
                             </p>
 
                             <div className="checkout-total">
-                              Order Total: AED {cartTotal.toFixed(2)}
-                            </div>
+  <div>Order Total</div>
+  <div>AED {cartTotal.toFixed(2)}</div>
+  <div>₹ {getIndiaPrice(cartTotal).toLocaleString("en-IN")}</div>
+</div>
 
                             <button
                               type="submit"
