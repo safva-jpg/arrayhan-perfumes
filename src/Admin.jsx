@@ -4,10 +4,23 @@ import "./Admin.css";
 
 const API_URL = "https://arrayhan-perfumes.onrender.com";
 
-const AED_TO_INR = 25.18;
+const formatPrice = (amount, currency = "INR") => {
+  const symbols = {
+    AED: "AED",
+    INR: "₹",
+    SAR: "SAR",
+    USD: "$",
+    GBP: "£",
+    QAR: "QAR",
+    OMR: "OMR",
+    KWD: "KWD",
+  };
 
-const getIndiaPrice = (aedPrice) =>
-  Math.round((aedPrice * AED_TO_INR) / 10) * 10;
+  return `${symbols[currency] || currency} ${Number(amount || 0).toLocaleString(
+    "en-IN",
+    { maximumFractionDigits: 2 }
+  )}`;
+};
 
 function Admin() {
   const [password, setPassword] = useState("");
@@ -475,23 +488,25 @@ async function deleteProduct(productId) {
 
   <div className="summary-card">
   <h3>Total Sales</h3>
-  <p>
-    AED{" "}
-    {orders
-      .reduce((total, order) => total + Number(order.total || 0), 0)
-      .toFixed(2)}
-  </p>
-  <p>
-  ₹{" "}
-  {(
-    Math.round(
-      (orders.reduce(
-        (total, order) => total + Number(order.total || 0),
-        0
-      ) * 25.18) / 10
-    ) * 10
-  ).toLocaleString("en-IN")}
-</p>
+
+  {["AED", "INR", "SAR", "USD", "GBP", "QAR", "OMR", "KWD"].map(
+    (currency) => {
+      const currencyTotal = orders
+        .filter((order) => (order.currency || "INR") === currency)
+        .reduce(
+          (total, order) => total + Number(order.total || 0),
+          0
+        );
+
+      return (
+        <p key={currency}>
+          {currency} {currencyTotal.toLocaleString("en-IN", {
+            maximumFractionDigits: 2,
+          })}
+        </p>
+      );
+    }
+  )}
 </div>
 
   <div className="summary-card">
@@ -578,11 +593,12 @@ async function deleteProduct(productId) {
 
                     <div>
                       <strong>{item.name}</strong>
-                      <p>Quantity: {item.quantity}</p>
-                      <p>
-  Price: AED {Number(item.price).toFixed(2)}
-  <br />
-  ₹ {getIndiaPrice(Number(item.price)).toLocaleString("en-IN")}
+<p>Quantity: {item.quantity}</p>
+<p>
+  Price: {formatPrice(
+    Number(item.price),
+    order.currency || "INR"
+  )}
 </p>
                     </div>
                   </div>
@@ -590,10 +606,11 @@ async function deleteProduct(productId) {
               </div>
 
               <div className="admin-order-total">
-                Total: AED {Number(order.total).toFixed(2)}
-<br />
-₹ {getIndiaPrice(Number(order.total)).toLocaleString("en-IN")}
-              </div>
+  Total: {formatPrice(
+    Number(order.total),
+    order.currency || "INR"
+  )}
+</div>
             </div>
           ))}
         </div>

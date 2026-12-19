@@ -482,8 +482,8 @@ function toggleWishlist(product) {
                         <p>Quantity: {item.quantity}</p>
                         <p>
   {formatPrice(
-    getProductPrice(item, selectedCurrency),
-    selectedCurrency
+    Number(item.price) * item.quantity,
+    order.currency || "INR"
   )}
 </p>
                       </div>
@@ -1192,7 +1192,7 @@ function toggleWishlist(product) {
                             <strong>
   {formatPrice(
     Number(item.price) * item.quantity,
-    order.currency || "INR"
+    placedOrder.currency || selectedCurrency
   )}
 </strong>
                           </div>
@@ -1272,11 +1272,11 @@ function toggleWishlist(product) {
                                 <h3>{item.name}</h3>
                                 <p>{item.size}</p>
                                 <strong>
-                                  {formatPrice(
-  Number(item.price) * item.quantity,
-  order.currency || "INR"
-)}
-                                </strong>
+  {formatPrice(
+    getProductPrice(item, selectedCurrency),
+    selectedCurrency
+  )}
+</strong>
                               </div>
 
                               <div className="quantity-controls">

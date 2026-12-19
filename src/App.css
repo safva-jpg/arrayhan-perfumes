@@ -181,6 +181,24 @@ a {
     gap: 5px;
     flex-shrink: 0;
   }
+  .store-select {
+  padding: 7px 8px;
+  border: 1px solid var(--primary);
+  border-radius: 20px;
+  background: white;
+  color: var(--primary);
+  font-size: 9px;
+  font-weight: 600;
+  outline: none;
+  max-width: 90px;
+  min-width: 75px;
+  cursor: pointer;
+}
+
+.store-select option {
+  background: white;
+  color: var(--primary);
+}
 
   .cart-button,
   .wishlist-button {
@@ -2091,4 +2109,195 @@ a {
 
 .product-prices .product-price {
   margin: 0;
+}
+.store-select {
+  padding: 9px 12px;
+  border: 1px solid var(--primary);
+  border-radius: 25px;
+  background: white;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+}
+/* Product Add / Edit Form */
+
+.admin-product-form {
+  width: 100%;
+  max-width: 750px;
+  margin: 25px auto;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #eadfe2;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(60, 30, 40, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-product-form h3 {
+  margin: 0 0 8px;
+  color: var(--primary);
+  font-size: 23px;
+  font-weight: 700;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+}
+
+.admin-product-form input,
+.admin-product-form select,
+.admin-product-form textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #ded5d8;
+  border-radius: 9px;
+  background: #fff;
+  color: #38252b;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s ease;
+  box-sizing: border-box;
+}
+
+.admin-product-form input:focus,
+.admin-product-form select:focus,
+.admin-product-form textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(113, 59, 73, 0.10);
+}
+
+.admin-product-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.price-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px;
+  background: #faf6f7;
+  border: 1px solid #eee3e6;
+  border-radius: 12px;
+}
+
+.admin-product-form button {
+  padding: 13px 20px;
+  border: none;
+  border-radius: 9px;
+  background: var(--primary);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-product-form button:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.admin-product-form button[type="button"] {
+  background: #eee8e9;
+  color: #49343a;
+}
+
+@media (max-width: 600px) {
+  .admin-product-form {
+    padding: 18px;
+    gap: 13px;
+  }
+
+  .admin-product-form h3 {
+    font-size: 20px;
+  }
+
+  .price-inputs {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+}
+/* Product Management Section */
+
+.admin-products-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 30px 0 20px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #eee3e6;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(60, 30, 40, 0.05);
+}
+
+.admin-products-section h2 {
+  margin: 0;
+  color: var(--primary);
+  font-size: 22px;
+}
+
+.admin-products-section button {
+  padding: 12px 20px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+  white-space: nowrap;
+}
+
+.admin-products-section button:hover {
+  opacity: 0.88;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .admin-products-section {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+  }
+
+  .admin-products-section h2 {
+    font-size: 19px;
+  }
+
+  .admin-products-section button {
+    width: 100%;
+  }
+}
+/* Edit and Delete Product Buttons */
+
+.admin-product-item button {
+  min-width: 90px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-product-item button:first-child {
+  background: var(--primary);
+  color: #fff;
+}
+
+.admin-product-item button:last-child {
+  background: #fbeaec;
+  color: #b83245;
+}
+
+.admin-product-item button:hover {
+  transform: translateY(-2px);
+  opacity: 0.85;
 }
