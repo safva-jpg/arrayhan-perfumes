@@ -428,6 +428,21 @@ function toggleWishlist(product) {
           <p>DISCOVER THE ART OF FRAGRANCE</p>
         </div>
       )}
+      <div className="store-bar">
+  <span>SHOP FROM YOUR COUNTRY</span>
+
+  <select
+    className="store-select"
+    value={selectedCurrency}
+    onChange={(e) => setSelectedCurrency(e.target.value)}
+  >
+    {storeOptions.map((store) => (
+      <option key={store.currency} value={store.currency}>
+        {store.country} Store
+      </option>
+    ))}
+  </select>
+</div>
 
       {showMyOrders ? (
         <section className="my-orders-page section">
@@ -612,17 +627,7 @@ function toggleWishlist(product) {
   </nav>
 
   <div className="navbar-actions">
-    <select
-  className="store-select"
-  value={selectedCurrency}
-  onChange={(e) => setSelectedCurrency(e.target.value)}
->
-  {storeOptions.map((store) => (
-    <option key={store.currency} value={store.currency}>
-      {store.country} Store
-    </option>
-  ))}
-</select>
+    
     <button className="wishlist-button" onClick={() => {
       setMenuOpen(false);
       openWishlist();

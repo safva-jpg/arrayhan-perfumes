@@ -2301,3 +2301,48 @@ a {
   transform: translateY(-2px);
   opacity: 0.85;
 }
+/* Store Selection Bar */
+
+.store-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 12px 15px;
+  background: #f8f2f4;
+  border-bottom: 1px solid #eadde1;
+  box-sizing: border-box;
+}
+
+.store-bar span {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.store-bar .store-select {
+  min-width: 190px;
+  padding: 10px 35px 10px 14px;
+  border: 1px solid var(--primary);
+  border-radius: 25px;
+  background: white;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .store-bar {
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .store-bar .store-select {
+    width: 100%;
+    max-width: 280px;
+  }
+}
