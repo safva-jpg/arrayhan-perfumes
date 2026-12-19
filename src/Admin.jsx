@@ -20,10 +20,19 @@ const [productForm, setProductForm] = useState({
   category: "Perfume",
   size: "",
   price: "",
+  prices: {
+    AED: "",
+    INR: "",
+    SAR: "",
+    USD: "",
+    GBP: "",
+    QAR: "",
+    OMR: "",
+    KWD: "",
+  },
   image: "",
   description: "",
 });
-
 const [editingProduct, setEditingProduct] = useState(null);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
@@ -135,14 +144,23 @@ async function saveProduct(event) {
     alert(editingProduct ? "Product updated!" : "Product added!");
 
     setProductForm({
-      name: "",
-      category: "Perfume",
-      size: "",
-      price: "",
-      image: "",
-      description: "",
-    });
-
+  name: "",
+  category: "Perfume",
+  size: "",
+  price: "",
+  prices: {
+    AED: "",
+    INR: "",
+    SAR: "",
+    USD: "",
+    GBP: "",
+    QAR: "",
+    OMR: "",
+    KWD: "",
+  },
+  image: "",
+  description: "",
+});
     setEditingProduct(null);
     setShowProductForm(false);
 
@@ -264,13 +282,23 @@ async function deleteProduct(productId) {
     onClick={() => {
       setEditingProduct(null);
       setProductForm({
-        name: "",
-        category: "Perfume",
-        size: "",
-        price: "",
-        image: "",
-        description: "",
-      });
+  name: "",
+  category: "Perfume",
+  size: "",
+  price: "",
+  prices: {
+    AED: "",
+    INR: "",
+    SAR: "",
+    USD: "",
+    GBP: "",
+    QAR: "",
+    OMR: "",
+    KWD: "",
+  },
+  image: "",
+  description: "",
+});
       setShowProductForm(!showProductForm);
     }}
   >
@@ -314,17 +342,32 @@ async function deleteProduct(productId) {
       required
     />
 
-    <input
-      type="number"
-      min="0"
-      step="0.01"
-      placeholder="Price in AED"
-      value={productForm.price}
-      onChange={(e) =>
-        setProductForm({ ...productForm, price: e.target.value })
-      }
-      required
-    />
+    <div className="price-inputs">
+  {["AED", "INR", "SAR", "USD", "GBP", "QAR", "OMR", "KWD"].map(
+    (currency) => (
+      <input
+        key={currency}
+        type="number"
+        min="0"
+        step="0.01"
+        placeholder={`Price in ${currency}`}
+        value={productForm.prices[currency]}
+        onChange={(e) =>
+          setProductForm({
+            ...productForm,
+            price:
+              currency === "AED" ? e.target.value : productForm.price,
+            prices: {
+              ...productForm.prices,
+              [currency]: e.target.value,
+            },
+          })
+        }
+        required={currency === "AED"}
+      />
+    )
+  )}
+</div>
 
     <input
       type="text"
@@ -371,9 +414,19 @@ async function deleteProduct(productId) {
           <h4>{product.name}</h4>
           <p>{product.category} | {product.size}</p>
           <p>
-  AED {Number(product.price).toFixed(2)}
-  {" | "}
-  ₹{Math.round(Number(product.price) * 25.18)}
+  {Object.entries(product.prices || {}).some(
+    ([currency, price]) => Number(price) > 0
+  ) ? (
+    Object.entries(product.prices || {})
+      .filter(([currency, price]) => Number(price) > 0)
+      .map(([currency, price]) => (
+        <span key={currency}>
+          {currency} {Number(price).toFixed(2)}{" "}
+        </span>
+      ))
+  ) : (
+    `AED ${Number(product.price).toFixed(2)}`
+  )}
 </p>
         </div>
 
@@ -382,13 +435,23 @@ async function deleteProduct(productId) {
             onClick={() => {
               setEditingProduct(product);
               setProductForm({
-                name: product.name,
-                category: product.category,
-                size: product.size,
-                price: product.price,
-                image: product.image || "",
-                description: product.description || "",
-              });
+  name: product.name,
+  category: product.category,
+  size: product.size,
+  price: product.price,
+  prices: {
+    AED: product.prices?.AED ?? product.price ?? "",
+    INR: product.prices?.INR ?? "",
+    SAR: product.prices?.SAR ?? "",
+    USD: product.prices?.USD ?? "",
+    GBP: product.prices?.GBP ?? "",
+    QAR: product.prices?.QAR ?? "",
+    OMR: product.prices?.OMR ?? "",
+    KWD: product.prices?.KWD ?? "",
+  },
+  image: product.image || "",
+  description: product.description || "",
+});
               setShowProductForm(true);
             }}
           >

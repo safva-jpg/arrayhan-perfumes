@@ -23,6 +23,10 @@ const orderSchema = new mongoose.Schema(
         image: String,
       },
     ],
+    currency: {
+  type: String,
+  default: "INR",
+},
 
     total: {
       type: Number,

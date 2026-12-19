@@ -195,7 +195,7 @@ app.get("/api/products", async (req, res) => {
 // ADD PRODUCT
 app.post("/api/admin/products", verifyAdmin, async (req, res) => {
   try {
-    const { name, category, size, price, image, description } = req.body;
+    const { name, category, size, price, prices, image, description } = req.body;
 
     if (!name?.trim() || !category || !size || price === undefined || Number(price) < 0 || price === "") {
       return res.status(400).json({
@@ -209,6 +209,7 @@ app.post("/api/admin/products", verifyAdmin, async (req, res) => {
       category,
       size,
       price: Number(price),
+      prices,
       image,
       description,
     });

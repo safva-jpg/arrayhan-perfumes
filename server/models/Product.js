@@ -20,6 +20,16 @@ const productSchema = new mongoose.Schema(
       required: true,
       min: 0,
     },
+    prices: {
+  AED: { type: Number, default: 0 },
+  INR: { type: Number, default: 0 },
+  SAR: { type: Number, default: 0 },
+  USD: { type: Number, default: 0 },
+  GBP: { type: Number, default: 0 },
+  QAR: { type: Number, default: 0 },
+  OMR: { type: Number, default: 0 },
+  KWD: { type: Number, default: 0 },
+},
     image: {
       type: String,
       default: "",

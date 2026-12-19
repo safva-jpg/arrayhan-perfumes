@@ -4,11 +4,36 @@ import Admin from "./Admin";
 
 const API_URL = "https://arrayhan-perfumes.onrender.com";
 const whatsappNumber = "9746779580";
-const AED_TO_INR = 25.18;
 
-const getIndiaPrice = (price) =>
-  Math.round((Number(price) * AED_TO_INR) / 10) * 10;
+const storeOptions = [
+  { country: "UAE", currency: "AED", symbol: "AED" },
+  { country: "India", currency: "INR", symbol: "₹" },
+  { country: "Saudi Arabia", currency: "SAR", symbol: "SAR" },
+  { country: "United States", currency: "USD", symbol: "$" },
+  { country: "United Kingdom", currency: "GBP", symbol: "£" },
+  { country: "Qatar", currency: "QAR", symbol: "QAR" },
+  { country: "Oman", currency: "OMR", symbol: "OMR" },
+  { country: "Kuwait", currency: "KWD", symbol: "KWD" },
+];
 
+const getProductPrice = (product, currency) => {
+  if (currency === "AED") {
+    return Number(product?.prices?.AED ?? product?.price ?? 0);
+  }
+
+  return Number(product?.prices?.[currency] ?? 0);
+};
+
+const formatPrice = (amount, currency) => {
+  const store = storeOptions.find(
+    (item) => item.currency === currency
+  );
+
+  return `${store?.symbol || currency} ${Number(amount).toLocaleString(
+    "en-IN",
+    { maximumFractionDigits: 2 }
+  )}`;
+};
 const initialCustomer = {
   name: "",
   phone: "",
@@ -22,6 +47,7 @@ const filters = ["All", "Perfume", "Oud", "Attar", "Bakhoor"];
 
 function App() {
   const [products, setProducts] = useState([]);
+  const [selectedCurrency, setSelectedCurrency] = useState("INR");
   const [reviews, setReviews] = useState([]);
 
   const [search, setSearch] = useState("");
@@ -184,10 +210,10 @@ console.log(
   );
 
   const cartTotal = cart.reduce(
-    (total, item) => total + Number(item.price) * item.quantity,
-    0
-  );
-
+  (total, item) =>
+    total + getProductPrice(item, selectedCurrency) * item.quantity,
+  0
+);
   function goHome() {
     setPlacedOrder(null);
     setSelectedProduct(null);
@@ -332,18 +358,18 @@ function toggleWishlist(product) {
     }
 
     const orderData = {
-      customer,
-      items: cart.map((item) => ({
-        productId: item._id || item.id,
-        name: item.name,
-        price: item.price,
-        quantity: item.quantity,
-        size: item.size,
-        image: item.image,
-      })),
-      total: cartTotal,
-    };
-
+  customer,
+  currency: selectedCurrency,
+  items: cart.map((item) => ({
+    productId: item._id || item.id,
+    name: item.name,
+    price: getProductPrice(item, selectedCurrency),
+    quantity: item.quantity,
+    size: item.size,
+    image: item.image,
+  })),
+  total: cartTotal,
+};
     try {
       setIsSubmitting(true);
 
@@ -455,20 +481,22 @@ function toggleWishlist(product) {
                         <p>Size: {item.size}</p>
                         <p>Quantity: {item.quantity}</p>
                         <p>
-                          AED {Number(item.price).toFixed(2)}
-                          <br />
-                          ₹ {getIndiaPrice(item.price).toLocaleString("en-IN")}
-                        </p>
+  {formatPrice(
+    getProductPrice(item, selectedCurrency),
+    selectedCurrency
+  )}
+</p>
                       </div>
                     </div>
                   ))}
 
                   <p>
                     <strong>
-                      Total: AED {Number(order.total).toFixed(2)}
-                      <br />
-                      ₹ {getIndiaPrice(order.total).toLocaleString("en-IN")}
-                    </strong>
+  Total: {formatPrice(
+    Number(order.total),
+    order.currency || "INR"
+  )}
+</strong>
                   </p>
 
                   <button
@@ -584,6 +612,17 @@ function toggleWishlist(product) {
   </nav>
 
   <div className="navbar-actions">
+    <select
+  className="store-select"
+  value={selectedCurrency}
+  onChange={(e) => setSelectedCurrency(e.target.value)}
+>
+  {storeOptions.map((store) => (
+    <option key={store.currency} value={store.currency}>
+      {store.country} Store
+    </option>
+  ))}
+</select>
     <button className="wishlist-button" onClick={() => {
       setMenuOpen(false);
       openWishlist();
@@ -765,12 +804,11 @@ function toggleWishlist(product) {
 
                           <div className="product-bottom">
   <p className="product-price">
-    AED {Number(product.price).toFixed(2)}
-  </p>
-
-  <p className="product-price">
-    ₹ {getIndiaPrice(product.price).toLocaleString("en-IN")}
-  </p>
+  {formatPrice(
+    getProductPrice(product, selectedCurrency),
+    selectedCurrency
+  )}
+</p>
                             <button
                               className="details-button"
                               onClick={() => openProduct(product)}
@@ -868,11 +906,10 @@ function toggleWishlist(product) {
                           <div className="product-bottom">
   <div className="product-prices">
   <p className="product-price">
-    AED {Number(product.price).toFixed(2)}
-  </p>
-
-  <p className="product-price">
-    ₹ {getIndiaPrice(product.price).toLocaleString("en-IN")}
+    {formatPrice(
+      getProductPrice(product, selectedCurrency),
+      selectedCurrency
+    )}
   </p>
 </div>
 
@@ -1020,11 +1057,10 @@ function toggleWishlist(product) {
 
                     <div className="details-price">
   <p>
-    AED {Number(selectedProduct.price).toFixed(2)}
-  </p>
-
-  <p>
-    ₹ {getIndiaPrice(selectedProduct.price).toLocaleString("en-IN")}
+    {formatPrice(
+      getProductPrice(selectedProduct, selectedCurrency),
+      selectedCurrency
+    )}
   </p>
 </div>
 
@@ -1154,17 +1190,21 @@ function toggleWishlist(product) {
                               {item.name} × {item.quantity}
                             </span>
                             <strong>
-                              AED {(Number(item.price) * item.quantity).toFixed(2)}
-                            </strong>
+  {formatPrice(
+    Number(item.price) * item.quantity,
+    order.currency || "INR"
+  )}
+</strong>
                           </div>
                         ))}
                       </div>
 
-                      <div className="confirmation-total">
-                        Total: AED {Number(placedOrder.total).toFixed(2)}
-                        <br />
-                        ₹ {getIndiaPrice(placedOrder.total).toLocaleString("en-IN")}
-                      </div>
+                     <div className="confirmation-total">
+  Total: {formatPrice(
+    Number(placedOrder.total),
+    placedOrder.currency || selectedCurrency
+  )}
+</div>
                     </div>
 
                     <button
@@ -1232,7 +1272,10 @@ function toggleWishlist(product) {
                                 <h3>{item.name}</h3>
                                 <p>{item.size}</p>
                                 <strong>
-                                  AED {(Number(item.price) * item.quantity).toFixed(2)}
+                                  {formatPrice(
+  Number(item.price) * item.quantity,
+  order.currency || "INR"
+)}
                                 </strong>
                               </div>
 
@@ -1258,9 +1301,9 @@ function toggleWishlist(product) {
                         </div>
 
                         <div className="cart-total">
-                          <span>Total</span>
-                          <strong>AED {cartTotal.toFixed(2)}</strong>
-                        </div>
+  <span>Total</span>
+  <strong>{formatPrice(cartTotal, selectedCurrency)}</strong>
+</div>
 
                         {!checkout && (
                           <button
@@ -1374,8 +1417,7 @@ function toggleWishlist(product) {
 
                             <div className="checkout-total">
   <div>Order Total</div>
-  <div>AED {cartTotal.toFixed(2)}</div>
-  <div>₹ {getIndiaPrice(cartTotal).toLocaleString("en-IN")}</div>
+  <div>{formatPrice(cartTotal, selectedCurrency)}</div>
 </div>
 
                             <button
