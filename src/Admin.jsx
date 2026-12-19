@@ -8,12 +8,6 @@ const formatPrice = (amount, currency = "INR") => {
   const symbols = {
     AED: "AED",
     INR: "₹",
-    SAR: "SAR",
-    USD: "$",
-    GBP: "£",
-    QAR: "QAR",
-    OMR: "OMR",
-    KWD: "KWD",
   };
 
   return `${symbols[currency] || currency} ${Number(amount || 0).toLocaleString(
@@ -36,12 +30,6 @@ const [productForm, setProductForm] = useState({
   prices: {
     AED: "",
     INR: "",
-    SAR: "",
-    USD: "",
-    GBP: "",
-    QAR: "",
-    OMR: "",
-    KWD: "",
   },
   image: "",
   description: "",
@@ -164,12 +152,6 @@ async function saveProduct(event) {
   prices: {
     AED: "",
     INR: "",
-    SAR: "",
-    USD: "",
-    GBP: "",
-    QAR: "",
-    OMR: "",
-    KWD: "",
   },
   image: "",
   description: "",
@@ -302,12 +284,6 @@ async function deleteProduct(productId) {
   prices: {
     AED: "",
     INR: "",
-    SAR: "",
-    USD: "",
-    GBP: "",
-    QAR: "",
-    OMR: "",
-    KWD: "",
   },
   image: "",
   description: "",
@@ -356,7 +332,7 @@ async function deleteProduct(productId) {
     />
 
     <div className="price-inputs">
-  {["AED", "INR", "SAR", "USD", "GBP", "QAR", "OMR", "KWD"].map(
+  {["AED", "INR"].map(
     (currency) => (
       <input
         key={currency}
@@ -376,7 +352,7 @@ async function deleteProduct(productId) {
             },
           })
         }
-        required={currency === "AED"}
+        required
       />
     )
   )}
@@ -455,12 +431,6 @@ async function deleteProduct(productId) {
   prices: {
     AED: product.prices?.AED ?? product.price ?? "",
     INR: product.prices?.INR ?? "",
-    SAR: product.prices?.SAR ?? "",
-    USD: product.prices?.USD ?? "",
-    GBP: product.prices?.GBP ?? "",
-    QAR: product.prices?.QAR ?? "",
-    OMR: product.prices?.OMR ?? "",
-    KWD: product.prices?.KWD ?? "",
   },
   image: product.image || "",
   description: product.description || "",
@@ -489,7 +459,7 @@ async function deleteProduct(productId) {
   <div className="summary-card">
   <h3>Total Sales</h3>
 
-  {["AED", "INR", "SAR", "USD", "GBP", "QAR", "OMR", "KWD"].map(
+  {["AED", "INR"].map(
     (currency) => {
       const currencyTotal = orders
         .filter((order) => (order.currency || "INR") === currency)

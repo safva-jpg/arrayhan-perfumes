@@ -8,12 +8,6 @@ const whatsappNumber = "9746779580";
 const storeOptions = [
   { country: "UAE", currency: "AED", symbol: "AED" },
   { country: "India", currency: "INR", symbol: "₹" },
-  { country: "Saudi Arabia", currency: "SAR", symbol: "SAR" },
-  { country: "United States", currency: "USD", symbol: "$" },
-  { country: "United Kingdom", currency: "GBP", symbol: "£" },
-  { country: "Qatar", currency: "QAR", symbol: "QAR" },
-  { country: "Oman", currency: "OMR", symbol: "OMR" },
-  { country: "Kuwait", currency: "KWD", symbol: "KWD" },
 ];
 
 const getProductPrice = (product, currency) => {
