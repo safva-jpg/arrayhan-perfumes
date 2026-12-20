@@ -47,8 +47,13 @@ app.post("/api/orders", async (req, res) => {
 app.post("/api/my-orders", async (req, res) => {
   try {
     const phone = req.body.phone?.toString().trim();
+    const currency = req.body.currency;
 
-    if (!phone || !/^\d{10}$/.test(phone)) {
+    if (
+      !phone ||
+      (currency === "AED" && !/^\d{9}$/.test(phone)) ||
+      (currency === "INR" && !/^\d{10}$/.test(phone))
+    ) {
       return res.status(400).json({
         success: false,
         message: "Please enter a valid phone number",
@@ -57,8 +62,8 @@ app.post("/api/my-orders", async (req, res) => {
 
     const orders = await Order.find({
       "customer.phone": phone,
+      currency: currency,
     })
-      .select("items total status createdAt")
       .sort({ createdAt: -1 });
 
     res.json({

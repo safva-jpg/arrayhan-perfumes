@@ -540,15 +540,39 @@ async function deleteProduct(productId) {
               </p>
 
               <div className="admin-customer">
-                <h3>Customer Details</h3>
-                <p><strong>Name:</strong> {order.customer?.name}</p>
-                <p><strong>Phone:</strong> {order.customer?.phone}</p>
-                <p><strong>Address:</strong> {order.customer?.address}</p>
-                <p><strong>District:</strong> {order.customer?.district}</p>
-                <p><strong>State:</strong> {order.customer?.state}</p>
-                <p><strong>PIN Code:</strong> {order.customer?.pincode}</p>
-              </div>
+  <h3>Customer Details</h3>
 
+  <p><strong>Name:</strong> {order.customer?.name}</p>
+  <p><strong>Phone:</strong> {order.customer?.phone}</p>
+  <p><strong>Address:</strong> {order.customer?.address}</p>
+
+  {order.currency === "INR" ? (
+    <>
+      <p><strong>District:</strong> {order.customer?.district}</p>
+      <p><strong>State:</strong> {order.customer?.state}</p>
+      <p><strong>PIN Code:</strong> {order.customer?.pincode}</p>
+    </>
+  ) : (
+    <>
+      <p><strong>Area:</strong> {order.customer?.area}</p>
+      <p><strong>City:</strong> {order.customer?.city}</p>
+      <p><strong>Emirate:</strong> {order.customer?.emirate}</p>
+    </>
+  )}
+
+  {order.customer?.location && (
+    <p>
+      <strong>Google Maps:</strong>{" "}
+      <a
+        href={order.customer.location}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View Customer Location
+      </a>
+    </p>
+  )}
+</div>
               <div className="admin-products">
                 <h3>Ordered Products</h3>
 

@@ -3,13 +3,19 @@ import mongoose from "mongoose";
 const orderSchema = new mongoose.Schema(
   {
     customer: {
-      name: { type: String, required: true },
-      phone: { type: String, required: true },
-      address: { type: String, required: true },
-      district: { type: String, required: true },
-      state: { type: String, required: true },
-      pincode: { type: String, required: true },
-    },
+  name: { type: String, required: true },
+  phone: { type: String, required: true },
+  address: { type: String, required: true },
+
+  district: { type: String, default: "" },
+  state: { type: String, default: "" },
+  pincode: { type: String, default: "" },
+
+  area: { type: String, default: "" },
+  city: { type: String, default: "" },
+  emirate: { type: String, default: "" },
+  location: { type: String, default: "" },
+},
 
     items: [
       {

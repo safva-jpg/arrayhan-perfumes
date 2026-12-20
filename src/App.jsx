@@ -35,8 +35,11 @@ const initialCustomer = {
   district: "",
   state: "",
   pincode: "",
+  area: "",
+  city: "",
+  emirate: "",
+  location: "",
 };
-
 const filters = ["All", "Perfume", "Oud", "Attar", "Bakhoor"];
 
 function App() {
@@ -119,11 +122,18 @@ console.log(
     console.log("Failed to load reviews", error);
   }
 }
-  async function fetchMyOrders(phone) {
-    if (!/^\d{10}$/.test(phone)) {
-      alert("Please enter a valid 10-digit phone number.");
-      return;
-    }
+async function fetchMyOrders(phone) {
+  if (selectedCurrency === "AED") {
+  if (!/^\d{9}$/.test(phone)) {
+    alert("Please enter a valid 9-digit UAE phone number.");
+    return;
+  }
+} else {
+  if (!/^\d{10}$/.test(phone)) {
+    alert("Please enter a valid 10-digit India phone number.");
+    return;
+  }
+}
 
     try {
       const response = await fetch(`${API_URL}/api/my-orders`, {
@@ -131,7 +141,10 @@ console.log(
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ phone }),
+        body: JSON.stringify({
+  phone,
+  currency: selectedCurrency,
+}),
       });
 
       const data = await response.json();
@@ -336,16 +349,22 @@ function toggleWishlist(product) {
     event.preventDefault();
     setOrderMessage("");
 
-    if (!/^\d{10}$/.test(customer.phone)) {
-      setOrderMessage("Please enter a valid 10-digit phone number.");
-      return;
-    }
+    if (selectedCurrency === "AED") {
+  if (!/^\d{9}$/.test(customer.phone)) {
+    setOrderMessage("Please enter a valid 9-digit UAE phone number.");
+    return;
+  }
+} else {
+  if (!/^\d{10}$/.test(customer.phone)) {
+    setOrderMessage("Please enter a valid 10-digit India phone number.");
+    return;
+  }
 
-    if (!/^\d{6}$/.test(customer.pincode)) {
-      setOrderMessage("Please enter your 6-digit PIN Code.");
-      return;
-    }
-
+  if (!/^\d{6}$/.test(customer.pincode)) {
+    setOrderMessage("Please enter your 6-digit PIN Code.");
+    return;
+  }
+}
     if (!cart.length) {
       setOrderMessage("Your cart is empty.");
       return;
@@ -426,16 +445,23 @@ function toggleWishlist(product) {
   <span>SHOP FROM YOUR COUNTRY</span>
 
   <select
-    className="store-select"
-    value={selectedCurrency}
-    onChange={(e) => setSelectedCurrency(e.target.value)}
-  >
-    {storeOptions.map((store) => (
-      <option key={store.currency} value={store.currency}>
-        {store.country} Store
-      </option>
-    ))}
-  </select>
+  className="store-select"
+  value={selectedCurrency}
+  onChange={(e) => {
+    const newCurrency = e.target.value;
+
+    setSelectedCurrency(newCurrency);
+
+    setCustomer(initialCustomer);
+    setOrderMessage("");
+  }}
+>
+  {storeOptions.map((store) => (
+    <option key={store.currency} value={store.currency}>
+      {store.country} Store
+    </option>
+  ))}
+</select>
 </div>
 
       {showMyOrders ? (
@@ -451,20 +477,33 @@ function toggleWishlist(product) {
           </div>
 
           <div className="my-orders-search">
-            <input
-              type="tel"
-              placeholder="Enter your 10-digit phone number"
-              value={myOrdersPhone}
-              maxLength={10}
-              onChange={(event) =>
-                setMyOrdersPhone(event.target.value.replace(/\D/g, "").slice(0, 10))
-              }
-            />
+  <div className="phone-input-wrapper">
+    <span>{selectedCurrency === "AED" ? "+971" : "+91"}</span>
 
-            <button onClick={() => fetchMyOrders(myOrdersPhone)}>
-              View My Orders
-            </button>
-          </div>
+    <input
+      type="tel"
+      placeholder={
+        selectedCurrency === "AED"
+          ? "Enter 9-digit UAE number"
+          : "Enter 10-digit India number"
+      }
+      value={myOrdersPhone}
+      maxLength={selectedCurrency === "AED" ? 9 : 10}
+      onChange={(event) =>
+        setMyOrdersPhone(
+          event.target.value.replace(/\D/g, "").slice(
+            0,
+            selectedCurrency === "AED" ? 9 : 10
+          )
+        )
+      }
+    />
+  </div>
+
+  <button onClick={() => fetchMyOrders(myOrdersPhone)}>
+    View My Orders
+  </button>
+</div>
 
           {myOrders.length > 0 && (
             <div className="my-orders-list">
@@ -555,7 +594,8 @@ function toggleWishlist(product) {
             </div>
           )}
 
-          {myOrders.length === 0 && myOrdersPhone.length === 10 && (
+          {myOrders.length === 0 &&
+  myOrdersPhone.length === (selectedCurrency === "AED" ? 9 : 10) && (
             <p className="empty-message">
               No orders found for this phone number.
             </p>
@@ -1179,6 +1219,35 @@ function toggleWishlist(product) {
                       <p>
                         Phone: <strong>{placedOrder.customer?.phone}</strong>
                       </p>
+                      <p>
+  Address: <strong>{placedOrder.customer?.address}</strong>
+</p>
+
+{placedOrder.currency === "INR" ? (
+  <>
+    <p>District: <strong>{placedOrder.customer?.district}</strong></p>
+    <p>State: <strong>{placedOrder.customer?.state}</strong></p>
+    <p>PIN Code: <strong>{placedOrder.customer?.pincode}</strong></p>
+  </>
+) : (
+  <>
+    <p>Area: <strong>{placedOrder.customer?.area}</strong></p>
+    <p>City: <strong>{placedOrder.customer?.city}</strong></p>
+    <p>Emirate: <strong>{placedOrder.customer?.emirate}</strong></p>
+  </>
+)}
+
+{placedOrder.customer?.location && (
+  <p>
+    <a
+      href={placedOrder.customer.location}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      View Google Maps Location
+    </a>
+  </p>
+)}
 
                       <div className="confirmation-products">
                         <h3>Order Summary</h3>
@@ -1213,7 +1282,7 @@ function toggleWishlist(product) {
                         setCheckout(false);
                         setPlacedOrder(null);
                         setShowMyOrders(true);
-                        setMyOrdersPhone(customer.phone);
+                        setMyOrdersPhone(placedOrder.customer?.phone || "");
                         setMyOrders([]);
                         setTrackingOrder(null);
                         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1336,83 +1405,157 @@ function toggleWishlist(product) {
                             />
 
                             <label htmlFor="customer-phone">Phone Number</label>
-                            <input
-                              id="customer-phone"
-                              type="tel"
-                              name="phone"
-                              placeholder="Enter 10-digit phone number"
-                              value={customer.phone}
-                              onChange={updateCustomer}
-                              inputMode="numeric"
-                              maxLength={10}
-                              pattern="[0-9]{10}"
-                              required
-                            />
 
-                            <label htmlFor="customer-address">Full Address</label>
-                            <textarea
-                              id="customer-address"
-                              name="address"
-                              placeholder="House name, street, place and post office"
-                              value={customer.address}
-                              onChange={updateCustomer}
-                              rows={3}
-                              required
-                            />
+<div className="phone-input-wrapper">
+  <span>
+    {selectedCurrency === "AED" ? "+971" : "+91"}
+  </span>
+  <input
+    id="customer-phone"
+    type="tel"
+    name="phone"
+    placeholder={
+      selectedCurrency === "AED"
+        ? "Enter 9-digit UAE number"
+        : "Enter 10-digit India number"
+    }
+    value={customer.phone}
+    onChange={(event) => {
+      const maxLength = selectedCurrency === "AED" ? 9 : 10;
+      const value = event.target.value
+        .replace(/\D/g, "")
+        .slice(0, maxLength);
 
-                            <div className="form-row">
-                              <div>
-                                <label htmlFor="customer-district">District</label>
-                                <input
-                                  id="customer-district"
-                                  name="district"
-                                  placeholder="Enter district"
-                                  value={customer.district}
-                                  onChange={updateCustomer}
-                                  required
-                                />
-                              </div>
+      setCustomer((previous) => ({
+        ...previous,
+        phone: value,
+      }));
+    }}
+    inputMode="numeric"
+    maxLength={selectedCurrency === "AED" ? 9 : 10}
+    pattern={selectedCurrency === "AED" ? "[0-9]{9}" : "[0-9]{10}"}
+    required
+  />
+</div>
 
-                              <div>
-                                <label htmlFor="customer-state">State</label>
-                                <input
-                                  id="customer-state"
-                                  name="state"
-                                  placeholder="Enter state"
-                                  value={customer.state}
-                                  onChange={updateCustomer}
-                                  required
-                                />
-                              </div>
-                            </div>
+<label htmlFor="customer-address">Full Address</label>
+<textarea
+  id="customer-address"
+  name="address"
+  placeholder={
+    selectedCurrency === "AED"
+      ? "Building / Villa, Flat number and street"
+      : "House name, street and post office"
+  }
+  value={customer.address}
+  onChange={updateCustomer}
+  rows={3}
+  required
+/>
 
-                            <label htmlFor="customer-pincode">
-                              PIN Code (6 digits)
-                            </label>
-                            <input
-                              id="customer-pincode"
-                              name="pincode"
-                              placeholder="Enter your 6-digit PIN Code"
-                              value={customer.pincode}
-                              onChange={(event) => {
-                                const value = event.target.value
-                                  .replace(/\D/g, "")
-                                  .slice(0, 6);
+{selectedCurrency === "INR" ? (
+  <>
+    <div className="form-row">
+      <div>
+        <label htmlFor="customer-district">District</label>
+        <input
+          id="customer-district"
+          name="district"
+          placeholder="Enter district"
+          value={customer.district}
+          onChange={updateCustomer}
+          required
+        />
+      </div>
 
-                                setCustomer((previous) => ({
-                                  ...previous,
-                                  pincode: value,
-                                }));
-                              }}
-                              inputMode="numeric"
-                              maxLength={6}
-                              pattern="[0-9]{6}"
-                              required
-                            />
+      <div>
+        <label htmlFor="customer-state">State</label>
+        <input
+          id="customer-state"
+          name="state"
+          placeholder="Enter state"
+          value={customer.state}
+          onChange={updateCustomer}
+          required
+        />
+      </div>
+    </div>
 
-                            <p className="pincode-help">
-                              Please check your PIN Code before placing your order.
-                            </p>
+    <label htmlFor="customer-pincode">PIN Code</label>
+    <input
+      id="customer-pincode"
+      name="pincode"
+      placeholder="Enter 6-digit PIN Code"
+      value={customer.pincode}
+      onChange={(event) => {
+        const value = event.target.value
+          .replace(/\D/g, "")
+          .slice(0, 6);
+
+        setCustomer((previous) => ({
+          ...previous,
+          pincode: value,
+        }));
+      }}
+      inputMode="numeric"
+      maxLength={6}
+      pattern="[0-9]{6}"
+      required
+    />
+  </>
+) : (
+  <>
+    <label htmlFor="customer-area">Area</label>
+    <input
+      id="customer-area"
+      name="area"
+      placeholder="Enter area"
+      value={customer.area}
+      onChange={updateCustomer}
+      required
+    />
+
+    <label htmlFor="customer-city">City</label>
+    <input
+      id="customer-city"
+      name="city"
+      placeholder="Enter city"
+      value={customer.city}
+      onChange={updateCustomer}
+      required
+    />
+
+    <label htmlFor="customer-emirate">Emirate</label>
+    <select
+      id="customer-emirate"
+      name="emirate"
+      value={customer.emirate}
+      onChange={updateCustomer}
+      required
+    >
+      <option value="">Select Emirate</option>
+      <option value="Dubai">Dubai</option>
+      <option value="Abu Dhabi">Abu Dhabi</option>
+      <option value="Sharjah">Sharjah</option>
+      <option value="Ajman">Ajman</option>
+      <option value="Umm Al Quwain">Umm Al Quwain</option>
+      <option value="Ras Al Khaimah">Ras Al Khaimah</option>
+      <option value="Fujairah">Fujairah</option>
+    </select>
+  </>
+)}
+
+<label htmlFor="customer-location">
+  Google Maps Location Link (Optional)
+</label>
+<input
+  id="customer-location"
+  type="url"
+  name="location"
+  placeholder="Paste your Google Maps location link"
+  value={customer.location}
+  onChange={updateCustomer}
+/>
 
                             <div className="checkout-total">
   <div>Order Total</div>
