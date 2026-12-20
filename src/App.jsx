@@ -1240,6 +1240,7 @@ function toggleWishlist(product) {
 {placedOrder.customer?.location && (
   <p>
     <a
+    className="customer-location-link"
       href={placedOrder.customer.location}
       target="_blank"
       rel="noopener noreferrer"

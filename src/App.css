@@ -2346,3 +2346,69 @@ a {
     max-width: 280px;
   }
 }
+/* UAE Emirate Dropdown */
+#customer-emirate {
+  width: 100%;
+  padding: 14px 16px;
+  margin-top: 8px;
+  border: 1px solid #dfc5ce;
+  border-radius: 10px;
+  background: #fff;
+  color: #542536;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+#customer-emirate:focus {
+  border-color: #873e59;
+  box-shadow: 0 0 0 3px rgba(135, 62, 89, 0.12);
+}
+
+/* Google Maps Location Input */
+#customer-location {
+  width: 100%;
+  padding: 14px 16px;
+  margin-top: 8px;
+  border: 1px solid #dfc5ce;
+  border-radius: 10px;
+  background: #fff;
+  color: #542536;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+  transition: 0.3s ease;
+}
+
+#customer-location:focus {
+  border-color: #873e59;
+  box-shadow: 0 0 0 3px rgba(135, 62, 89, 0.12);
+}
+
+#customer-location::placeholder {
+  color: #999;
+}
+/* Customer Order Success - Google Maps Link */
+.customer-location-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  margin-top: 8px;
+  background: #873e59;
+  color: #fff !important;
+  text-decoration: none;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.customer-location-link:hover {
+  background: #642b40;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(100, 43, 64, 0.2);
+}

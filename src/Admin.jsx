@@ -564,6 +564,7 @@ async function deleteProduct(productId) {
     <p>
       <strong>Google Maps:</strong>{" "}
       <a
+      className="admin-location-link"
         href={order.customer.location}
         target="_blank"
         rel="noopener noreferrer"
